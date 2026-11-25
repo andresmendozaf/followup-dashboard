@@ -1,7 +1,9 @@
 /**
  * Ciclo de consultas periódicas (polling) con setTimeout encadenado.
  *
- * No depende de React: el hook useServidores lo crea al montar y lo detiene al desmontar.
+ * No depende de React: el hook usePanel lo crea al montar y lo detiene al desmontar.
+ * Es el único temporizador del panel; en cada ciclo ejecuta la consulta coordinada de
+ * coordinadorConsultas.ts (servidores, alertas activas y, cada 30 s, alertas resueltas).
  * Separarlo permite probarlo con temporizadores simulados y deja el hook más corto.
  *
  *   iniciar → consultar ──(responde)──> entregar resultado → esperar intervaloMs → consultar → …
@@ -11,7 +13,7 @@
  * - Con la pestaña oculta no se programan consultas; al volver a ser visible se consulta de inmediato.
  * - detener() cancela el temporizador y la consulta en curso; después no se entrega ningún resultado.
  * - Cada instancia es de un solo uso: no debe reiniciarse después de detener(). Para volver a
- *   consultar se crea otra instancia, como hace useServidores cada vez que se monta.
+ *   consultar se crea otra instancia, como hace usePanel cada vez que se monta.
  */
 
 /** Permite saber si la página está oculta y enterarse cuando cambia. */

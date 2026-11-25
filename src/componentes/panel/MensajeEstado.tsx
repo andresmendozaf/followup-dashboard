@@ -21,15 +21,17 @@ interface PropiedadesMensajeEstado {
   tipo: TipoMensaje;
   titulo: string;
   children: ReactNode;
+  /** Menos alto, para secciones secundarias (alertas). */
+  compacto?: boolean;
 }
 
-/** Bloque informativo para los estados sin tabla: cargando, sin equipos y error. */
-export function MensajeEstado({ tipo, titulo, children }: PropiedadesMensajeEstado) {
+/** Bloque informativo para los estados sin tabla: cargando, sin datos y error. */
+export function MensajeEstado({ tipo, titulo, children, compacto = false }: PropiedadesMensajeEstado) {
   const estilo = ESTILOS[tipo];
   return (
     <div
       role={tipo === "error" ? "alert" : "status"}
-      className={`flex flex-col items-center rounded-xl border px-6 py-12 text-center ${estilo.contenedor}`}
+      className={`flex flex-col items-center rounded-xl border px-6 text-center ${compacto ? "py-6" : "py-12"} ${estilo.contenedor}`}
     >
       <span aria-hidden="true" className={`size-8 rounded-full ${estilo.icono}`} />
       <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">{titulo}</h3>
