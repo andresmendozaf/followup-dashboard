@@ -37,5 +37,15 @@ export function esConexionFallida(conexion: EstadoConexionApi): conexion is Esta
   return conexion.tipo === "sin-conexion" || conexion.tipo === "error-consulta";
 }
 
+/**
+ * Lo que la interfaz necesita de una fuente de datos (servidores, alertas activas o resueltas):
+ * la última respuesta válida, si la hay, y el estado de la última consulta de esa fuente.
+ * Si `conexion` es un fallo y `datos` no es null, los datos están desactualizados.
+ */
+export interface FuenteVista<Datos> {
+  readonly datos: Datos | null;
+  readonly conexion: EstadoConexionApi;
+}
+
 /** De dónde vienen los datos que se muestran: escenarios ficticios o la API real. */
 export type OrigenDatos = "demostracion" | "api";

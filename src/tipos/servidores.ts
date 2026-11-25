@@ -1,5 +1,8 @@
 /**
- * Contrato de GET /api/v1/servers (followup-api, versión 1).
+ * Contrato de GET /api/v1/servers (followup-api, ruta /api/v1).
+ *
+ * Vigente tras las etapas B1–B5 de la API: su forma no cambió (verificado en D0.1).
+ * El tipo de equipo (computador o cámara IP) no forma parte del contrato.
  *
  * Los nombres de los tipos están en español; los nombres de los campos se
  * conservan tal como los entrega la API, porque son el contrato HTTP.
