@@ -1,9 +1,16 @@
+import { ResumenAlertas } from "@/componentes/alertas/ResumenAlertas";
+import { SeccionAlertas } from "@/componentes/alertas/SeccionAlertas";
 import { Encabezado } from "@/componentes/estructura/Encabezado";
-import { TablaServidores } from "@/componentes/servidores/TablaServidores";
-import { esConexionFallida, type EstadoConexionApi, type OrigenDatos } from "@/tipos/conexion";
+import { InventarioFiltrable } from "@/componentes/servidores/InventarioFiltrable";
+import type { ConsultaAlertas } from "@/servicios/apiAlertas";
+import { LIMITE_ALERTAS_RESUELTAS } from "@/servicios/validarRespuestaAlertas";
+import { esConexionFallida, type EstadoConexionApi, type FuenteVista, type OrigenDatos } from "@/tipos/conexion";
 import type { RespuestaServidores } from "@/tipos/servidores";
 import { formatearFechaHora, formatearHora, formatearIntervalo } from "@/utilidades/formato";
+import { disponibilidadAlertas } from "@/utilidades/alertas";
 import { resumirServidores } from "@/utilidades/resumen";
+import { contarPorTipo } from "@/utilidades/tipoDispositivo";
+import { BotonReintentar } from "./BotonReintentar";
 import { IndicadorConexionApi } from "./IndicadorConexionApi";
 import { MensajeEstado } from "./MensajeEstado";
 import { TarjetaResumen } from "./TarjetaResumen";
@@ -11,25 +18,42 @@ import { TarjetaResumen } from "./TarjetaResumen";
 interface PropiedadesPanelGlobal {
   /** Última respuesta válida de GET /api/v1/servers; null si todavía no hay ninguna. */
   respuesta: RespuestaServidores | null;
+  /** Estado de la consulta de servidores (también el indicador del encabezado). */
   conexion: EstadoConexionApi;
+  /** GET /api/v1/alerts?status=active: fuente independiente de los servidores. */
+  alertasActivas: FuenteVista<ConsultaAlertas>;
+  /** GET /api/v1/alerts?status=resolved (últimas N): fuente independiente. */
+  alertasResueltas: FuenteVista<ConsultaAlertas>;
   origenDatos: OrigenDatos;
-  /** Si se entrega, se muestra un botón "Reintentar" cuando la consulta falla. */
+  /** Si se entrega, se muestra un botón "Reintentar" cuando una consulta falla. */
   alReintentar?: () => void;
   /** Actualización automática (solo con datos reales). */
   actualizacion?: {
     intervaloMs: number;
+    intervaloResueltasMs: number;
     advertenciaConfiguracion: string | null;
   };
 }
 
 /**
  * Pantalla del dashboard global. Es presentacional: recibe los datos por props y
- * decide qué mostrar según la combinación de respuesta y estado de conexión.
- * No consulta la API ni usa temporizadores; eso lo hace useServidores (vía PanelEnVivo).
+ * decide qué mostrar según la combinación de respuestas y estados de conexión.
+ * No consulta la API ni usa temporizadores; eso lo hace usePanel (vía PanelEnVivo).
+ * Servidores, alertas activas y alertas resueltas son fuentes independientes, cada una con su
+ * propio generatedAt: no forman una fotografía atómica y cada sección indica su propia hora.
  * Los tiempos relativos ("hace 12 s") se recalculan con cada respuesta, porque usan generatedAt.
  */
-export function PanelGlobal({ respuesta, conexion, origenDatos, alReintentar, actualizacion }: PropiedadesPanelGlobal) {
+export function PanelGlobal({
+  respuesta,
+  conexion,
+  alertasActivas,
+  alertasResueltas,
+  origenDatos,
+  alReintentar,
+  actualizacion,
+}: PropiedadesPanelGlobal) {
   const resumen = respuesta === null ? null : resumirServidores(respuesta.servers);
+  const porTipo = respuesta === null ? null : contarPorTipo(respuesta.servers);
   const avisoReintento =
     actualizacion === undefined
       ? ""
@@ -56,7 +80,7 @@ export function PanelGlobal({ respuesta, conexion, origenDatos, alReintentar, ac
           className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200"
         >
           <div>
-            <p className="font-semibold">Datos desactualizados</p>
+            <p className="font-semibold">Inventario desactualizado</p>
             <p className="mt-0.5">
               {conexion.mensaje} Se muestran los datos calculados por la API a las{" "}
               {formatearHora(respuesta.generatedAt)}; los estados de los equipos pueden haber cambiado desde entonces.
@@ -75,7 +99,7 @@ export function PanelGlobal({ respuesta, conexion, origenDatos, alReintentar, ac
           <TarjetaResumen
             titulo="Equipos registrados"
             valor={resumen?.registrados ?? null}
-            descripcion="Han enviado al menos un reporte"
+            descripcion="Todos los registros de la API, clasificados o no"
             tono="neutro"
           />
           <TarjetaResumen
@@ -91,7 +115,47 @@ export function PanelGlobal({ respuesta, conexion, origenDatos, alReintentar, ac
             tono="offline"
           />
         </div>
+        <h3 className="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          Por tipo de dispositivo
+        </h3>
+        <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          <TarjetaResumen
+            titulo="Computadores"
+            valor={porTipo?.computadores ?? null}
+            descripcion="Identificador -pc-NN"
+            tono="computador"
+            compacta
+          />
+          <TarjetaResumen
+            titulo="Cámaras IP"
+            valor={porTipo?.camaras ?? null}
+            descripcion="Identificador -cam-NN"
+            tono="camara"
+            compacta
+          />
+          <TarjetaResumen
+            titulo="Sin clasificar"
+            valor={porTipo?.sinClasificar ?? null}
+            descripcion="Otros identificadores, como registros históricos"
+            tono="sin-clasificar"
+            compacta
+          />
+        </div>
+        <ResumenAlertas activas={alertasActivas} />
       </section>
+
+      <SeccionAlertas
+        activas={alertasActivas}
+        resueltas={alertasResueltas}
+        limiteResueltas={LIMITE_ALERTAS_RESUELTAS}
+        daemonIdsInventario={respuesta === null ? null : respuesta.servers.map((servidor) => servidor.daemonId)}
+        alReintentar={alReintentar}
+        actualizacion={
+          actualizacion === undefined
+            ? undefined
+            : { intervaloActivasMs: actualizacion.intervaloMs, intervaloResueltasMs: actualizacion.intervaloResueltasMs }
+        }
+      />
 
       <section aria-labelledby="titulo-inventario" className="flex flex-col gap-3">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
@@ -108,6 +172,7 @@ export function PanelGlobal({ respuesta, conexion, origenDatos, alReintentar, ac
         <ContenidoInventario
           respuesta={respuesta}
           conexion={conexion}
+          alertasActivas={alertasActivas}
           alReintentar={alReintentar}
           avisoReintento={avisoReintento}
         />
@@ -123,14 +188,30 @@ export function PanelGlobal({ respuesta, conexion, origenDatos, alReintentar, ac
           .
         </p>
         <p className="mt-1">
+          <strong className="font-medium text-slate-700 dark:text-slate-300">Tipo de dispositivo</strong> se deduce
+          del final del identificador (-pc-NN para computadores, -cam-NN para cámaras IP), porque la API no lo
+          informa. Los demás registros, como los históricos, aparecen como «Sin clasificar» con el estado y las
+          métricas que entrega la API.
+        </p>
+        <p className="mt-1">
           <strong className="font-medium text-slate-700 dark:text-slate-300">CPU, RAM y disco</strong> son valores
           simulados por followup-daemon: no son mediciones reales del equipo ni un diagnóstico de hardware, y un
           porcentaje alto no indica por sí mismo una falla.
         </p>
+        <p className="mt-1">
+          <strong className="font-medium text-slate-700 dark:text-slate-300">Alertas</strong> las abre y las resuelve
+          followup-api con sus propios umbrales y rachas de muestras; el dashboard no las calcula. El inventario y las
+          alertas se consultan por separado: cada sección indica la hora de sus propios datos. En el inventario,
+          «Anomalía» marca la métrica con una alerta activa de la API, no un valor alto. Una alerta de conectividad y el
+          estado online/offline pueden diferir durante unos segundos, porque la API los actualiza en momentos
+          distintos; se muestran ambos tal como llegan.
+        </p>
         {actualizacion !== undefined && (
           <p className="mt-1">
             <strong className="font-medium text-slate-700 dark:text-slate-300">Actualización automática</strong> cada{" "}
-            {formatearIntervalo(actualizacion.intervaloMs)}; se pausa mientras la pestaña está oculta.
+            {formatearIntervalo(actualizacion.intervaloMs)} (inventario y alertas activas) y cada{" "}
+            {formatearIntervalo(actualizacion.intervaloResueltasMs)} (alertas resueltas); se pausa mientras la pestaña
+            está oculta.
           </p>
         )}
         {actualizacion?.advertenciaConfiguracion && (
@@ -141,25 +222,16 @@ export function PanelGlobal({ respuesta, conexion, origenDatos, alReintentar, ac
   );
 }
 
-function BotonReintentar({ alReintentar }: { alReintentar: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={alReintentar}
-      className="shrink-0 rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300"
-    >
-      Reintentar
-    </button>
-  );
-}
-
 /** Elige entre cargando, error, sin equipos o la tabla de equipos. */
 function ContenidoInventario({
   respuesta,
   conexion,
+  alertasActivas,
   alReintentar,
   avisoReintento,
-}: Pick<PropiedadesPanelGlobal, "respuesta" | "conexion" | "alReintentar"> & { avisoReintento: string }) {
+}: Pick<PropiedadesPanelGlobal, "respuesta" | "conexion" | "alertasActivas" | "alReintentar"> & {
+  avisoReintento: string;
+}) {
   if (respuesta === null) {
     if (esConexionFallida(conexion)) {
       const titulo =
@@ -194,5 +266,14 @@ function ContenidoInventario({
     );
   }
 
-  return <TablaServidores servidores={respuesta.servers} referenciaIso={respuesta.generatedAt} />;
+  const datosAlertas = alertasActivas.datos;
+  return (
+    <InventarioFiltrable
+      servidores={respuesta.servers}
+      referenciaIso={respuesta.generatedAt}
+      alertasActivas={datosAlertas === null ? null : datosAlertas.respuesta.alerts}
+      disponibilidadAlertas={disponibilidadAlertas(datosAlertas !== null, esConexionFallida(alertasActivas.conexion))}
+      horaAlertas={datosAlertas === null ? null : datosAlertas.respuesta.generatedAt}
+    />
+  );
 }

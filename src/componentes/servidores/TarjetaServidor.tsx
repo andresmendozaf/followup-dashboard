@@ -1,17 +1,28 @@
 import type { Servidor } from "@/tipos/servidores";
+import type { AlertasDispositivo } from "@/utilidades/alertas";
 import { formatearIntervalo } from "@/utilidades/formato";
 import { AvisoPasoAOffline, PrimerRegistro, UltimaComunicacion } from "./DetalleComunicacion";
 import { EtiquetaSimulado } from "./EtiquetaSimulado";
+import { EtiquetaTipoDispositivo } from "./EtiquetaTipoDispositivo";
+import { IndicadorAlertasEquipo } from "./IndicadorAlertasEquipo";
 import { IndicadorPorcentaje } from "./IndicadorPorcentaje";
 import { InsigniaEstado } from "./InsigniaEstado";
 
 interface PropiedadesTarjetaServidor {
   servidor: Servidor;
   referenciaIso: string;
+  /** Alertas activas del equipo según /alerts; null si se desconocen. */
+  alertas?: AlertasDispositivo | null;
+  alertasDesactualizadas?: boolean;
 }
 
 /** Un equipo en formato de tarjeta, para móviles y tabletas (menos de 1024 px). */
-export function TarjetaServidor({ servidor, referenciaIso }: PropiedadesTarjetaServidor) {
+export function TarjetaServidor({
+  servidor,
+  referenciaIso,
+  alertas = null,
+  alertasDesactualizadas = false,
+}: PropiedadesTarjetaServidor) {
   const { resources } = servidor.latestReport;
   const esOffline = servidor.status === "offline";
 
@@ -19,10 +30,15 @@ export function TarjetaServidor({ servidor, referenciaIso }: PropiedadesTarjetaS
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+          {/* Sin truncar: el sufijo (-pc-NN, -cam-NN) es lo que distingue a cada dispositivo. */}
+          <h3 className="font-mono text-sm font-semibold [overflow-wrap:anywhere] text-slate-900 dark:text-slate-100">
             {servidor.daemonId}
           </h3>
+          <div className="mt-1">
+            <EtiquetaTipoDispositivo daemonId={servidor.daemonId} />
+          </div>
           <AvisoPasoAOffline servidor={servidor} referenciaIso={referenciaIso} />
+          <IndicadorAlertasEquipo alertas={alertas} desactualizadas={alertasDesactualizadas} />
         </div>
         <InsigniaEstado estado={servidor.status} />
       </header>
@@ -56,9 +72,9 @@ export function TarjetaServidor({ servidor, referenciaIso }: PropiedadesTarjetaS
           <EtiquetaSimulado />
         </div>
         <div className={`mt-2 grid gap-2.5 ${esOffline ? "opacity-60" : ""}`}>
-          <IndicadorPorcentaje etiqueta="CPU" valor={resources.cpuUsagePercent} mostrarEtiqueta />
-          <IndicadorPorcentaje etiqueta="RAM" valor={resources.memoryUsagePercent} mostrarEtiqueta />
-          <IndicadorPorcentaje etiqueta="Disco" valor={resources.diskUsagePercent} mostrarEtiqueta />
+          <IndicadorPorcentaje etiqueta="CPU" valor={resources.cpuUsagePercent} mostrarEtiqueta anomala={alertas?.cpu ?? false} />
+          <IndicadorPorcentaje etiqueta="RAM" valor={resources.memoryUsagePercent} mostrarEtiqueta anomala={alertas?.ram ?? false} />
+          <IndicadorPorcentaje etiqueta="Disco" valor={resources.diskUsagePercent} mostrarEtiqueta anomala={alertas?.disco ?? false} />
         </div>
       </section>
     </article>

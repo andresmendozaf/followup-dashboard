@@ -18,7 +18,13 @@ export default async function PaginaDemostracion({ searchParams }: PageProps<"/d
   return (
     <>
       <SelectorEscenario escenarioActual={seleccionado.id} />
-      <PanelGlobal respuesta={seleccionado.respuesta} conexion={seleccionado.conexion} origenDatos="demostracion" />
+      <PanelGlobal
+        respuesta={seleccionado.respuesta}
+        conexion={seleccionado.conexion}
+        alertasActivas={seleccionado.alertasActivas}
+        alertasResueltas={seleccionado.alertasResueltas}
+        origenDatos="demostracion"
+      />
     </>
   );
 }

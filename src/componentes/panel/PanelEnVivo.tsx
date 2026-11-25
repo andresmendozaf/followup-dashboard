@@ -1,6 +1,6 @@
 "use client";
 
-import { useServidores } from "@/hooks/useServidores";
+import { usePanel } from "@/hooks/usePanel";
 import { PanelGlobal } from "./PanelGlobal";
 
 /**
@@ -8,14 +8,24 @@ import { PanelGlobal } from "./PanelGlobal";
  * necesita el navegador para consultar la API periódicamente y guardar el estado.
  */
 export function PanelEnVivo() {
-  const { respuesta, conexion, consultar, intervaloMs, advertenciaConfiguracion } = useServidores();
+  const {
+    servidores,
+    alertasActivas,
+    alertasResueltas,
+    consultar,
+    intervaloMs,
+    intervaloResueltasMs,
+    advertenciaConfiguracion,
+  } = usePanel();
   return (
     <PanelGlobal
-      respuesta={respuesta}
-      conexion={conexion}
+      respuesta={servidores.datos}
+      conexion={servidores.conexion}
+      alertasActivas={alertasActivas}
+      alertasResueltas={alertasResueltas}
       origenDatos="api"
       alReintentar={consultar}
-      actualizacion={{ intervaloMs, advertenciaConfiguracion }}
+      actualizacion={{ intervaloMs, intervaloResueltasMs, advertenciaConfiguracion }}
     />
   );
 }
