@@ -68,12 +68,18 @@ export interface RespuestaAlertas {
    * (y por id, descendente, ante empates). Lista vacía si ninguna cumple los filtros.
    */
   readonly alerts: readonly Alerta[];
+  /**
+   * EA3-A3: siempre presente. Cursor opaco para el parámetro `before` de la página siguiente, o
+   * null si no hay más alertas que cumplan los filtros (también con una lista vacía).
+   */
+  readonly nextCursor: string | null;
 }
 
 /**
  * Filtros de la consulta. Todos son opcionales y la API los combina (Y lógico).
- * `limit`: entero de 1 a 500; la API devuelve las de detección más reciente. No hay cursor:
- * una respuesta con `limit` alertas puede no contener todo el historial.
+ * `limit`: entero de 1 a 500; la API devuelve las de detección más reciente.
+ * Paginación (EA3-A3): `before` = nextCursor de la página anterior, con los mismos filtros
+ * (status, daemonId, kind, severity, from, to, activeFrom, activeTo); solo `limit` puede cambiar.
  */
 export interface FiltrosAlertas {
   readonly status?: EstadoAlerta;
@@ -84,5 +90,14 @@ export interface FiltrosAlertas {
   readonly from?: string;
   /** Límite superior inclusivo de detectedAt (ISO 8601 UTC con "Z"). No puede ser anterior a from. */
   readonly to?: string;
+  /**
+   * Solapamiento (EA3-A4): inicio inclusivo de [activeFrom, activeTo). Alertas activas en algún
+   * momento del período (resolvedAt > activeFrom o todavía activas), aunque se detectaran antes.
+   */
+  readonly activeFrom?: string;
+  /** Solapamiento (EA3-A4): fin exclusivo (detectedAt < activeTo). Debe ser posterior a activeFrom. */
+  readonly activeTo?: string;
   readonly limit?: number;
+  /** Cursor opaco (EA3-A3): el nextCursor de la respuesta anterior. No se interpreta ni se construye. */
+  readonly before?: string;
 }

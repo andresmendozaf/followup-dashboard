@@ -25,6 +25,7 @@ export function PanelEnVivo() {
       alertasResueltas={alertasResueltas}
       origenDatos="api"
       alReintentar={consultar}
+      enlacesDetalle
       actualizacion={{ intervaloMs, intervaloResueltasMs, advertenciaConfiguracion }}
     />
   );

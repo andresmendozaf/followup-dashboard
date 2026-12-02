@@ -18,7 +18,15 @@ export type FalloConsulta =
   | { readonly tipo: "red"; readonly mensaje: string }
   | { readonly tipo: "tiempo-agotado"; readonly mensaje: string }
   | { readonly tipo: "almacenamiento-no-disponible"; readonly mensaje: string }
-  | { readonly tipo: "http"; readonly estadoHttp: number; readonly mensaje: string }
+  | {
+      readonly tipo: "http";
+      readonly estadoHttp: number;
+      readonly mensaje: string;
+      /** Solo en 400: motivos que informó la API (validación de parámetros), acotados. */
+      readonly detalles?: readonly string[];
+    }
+  /** 404 de un recurso concreto (por ejemplo, un dispositivo que nunca reportó), si quien llama lo declara. */
+  | { readonly tipo: "no-encontrado"; readonly mensaje: string }
   | { readonly tipo: "respuesta-invalida"; readonly mensaje: string }
   /** La consulta se canceló a propósito (desmontaje o una consulta más nueva); no es un error. */
   | { readonly tipo: "cancelada" };
@@ -47,6 +55,35 @@ export interface OpcionesConsultaApi<Respuesta> {
   readonly tiempoMaximoMs?: number;
   /** Por defecto, fetch del entorno. */
   readonly clienteHttp?: ClienteHttp;
+  /**
+   * Si se indica, un 404 significa que el recurso pedido no existe (no una ruta mal configurada)
+   * y se informa como { tipo: "no-encontrado", mensaje: recursoNoEncontrado }.
+   */
+  readonly recursoNoEncontrado?: string;
+}
+
+/** Máximo de motivos de un 400 que se conservan, y de caracteres por motivo. */
+const MAXIMO_DETALLES = 5;
+const MAXIMO_CARACTERES_DETALLE = 300;
+
+/**
+ * Motivos de un 400 de la API: su cuerpo { statusCode, error, message: string[] } trae mensajes
+ * de validación en español, sin datos internos. Cualquier otra forma se ignora (sin detalles).
+ */
+async function detallesDeError(respuestaHttp: Pick<Response, "json">): Promise<readonly string[] | undefined> {
+  try {
+    const cuerpo: unknown = await respuestaHttp.json();
+    if (typeof cuerpo !== "object" || cuerpo === null) return undefined;
+    const mensaje = (cuerpo as { message?: unknown }).message;
+    const lista = Array.isArray(mensaje) ? mensaje : typeof mensaje === "string" ? [mensaje] : [];
+    const detalles = lista
+      .filter((m): m is string => typeof m === "string" && m.trim() !== "")
+      .slice(0, MAXIMO_DETALLES)
+      .map((m) => (m.length > MAXIMO_CARACTERES_DETALLE ? `${m.slice(0, MAXIMO_CARACTERES_DETALLE)}…` : m));
+    return detalles.length > 0 ? detalles : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function esTiempoAgotado(error: unknown): boolean {
@@ -129,11 +166,16 @@ export async function consultarApi<Respuesta>(
         "La API está en ejecución, pero su almacenamiento (PostgreSQL) no está disponible temporalmente (HTTP 503).",
     });
   }
+  if (respuestaHttp.status === 404 && opciones.recursoNoEncontrado !== undefined) {
+    return fallo({ tipo: "no-encontrado", mensaje: opciones.recursoNoEncontrado });
+  }
   if (!respuestaHttp.ok) {
+    const detalles = respuestaHttp.status === 400 ? await detallesDeError(respuestaHttp) : undefined;
     return fallo({
       tipo: "http",
       estadoHttp: respuestaHttp.status,
       mensaje: mensajeHttp(respuestaHttp.status, rutaSinParametros),
+      ...(detalles === undefined ? {} : { detalles }),
     });
   }
 

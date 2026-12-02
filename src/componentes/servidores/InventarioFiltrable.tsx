@@ -28,6 +28,8 @@ interface PropiedadesInventarioFiltrable {
   disponibilidadAlertas: DisponibilidadAlertas;
   /** generatedAt de las alertas activas, para indicar de cuándo son si están desactualizadas. */
   horaAlertas: string | null;
+  /** EA3-D2: enlaces al detalle de cada dispositivo (solo con datos reales). */
+  enlacesDetalle?: boolean;
 }
 
 const OPCIONES_ESTADO = [
@@ -53,6 +55,7 @@ export function InventarioFiltrable({
   alertasActivas,
   disponibilidadAlertas,
   horaAlertas,
+  enlacesDetalle = false,
 }: PropiedadesInventarioFiltrable) {
   const [filtros, setFiltros] = useState<FiltrosInventario>(FILTROS_INVENTARIO_INICIALES);
   const porDispositivo = useMemo(
@@ -152,6 +155,7 @@ export function InventarioFiltrable({
           referenciaIso={referenciaIso}
           alertasPorDispositivo={porDispositivo}
           alertasDesactualizadas={desactualizadas}
+          enlaceDetalle={enlacesDetalle}
         />
       )}
     </div>

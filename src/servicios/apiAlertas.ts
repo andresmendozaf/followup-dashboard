@@ -4,7 +4,7 @@ import { consultarApi, type FalloConsulta } from "./consultaApi";
 import {
   construirRutaAlertas,
   FILTROS_ALERTAS_ACTIVAS,
-  puedeHaberMasAlertas,
+  hayMasAlertas,
   validarRespuestaAlertas,
 } from "./validarRespuestaAlertas";
 
@@ -14,8 +14,8 @@ export interface ConsultaAlertas {
   /** limit enviado a la API. */
   readonly limite: number;
   /**
-   * true si la respuesta trae `limite` alertas: puede haber más (más antiguas) que no vinieron.
-   * Con FILTROS_ALERTAS_ACTIVAS no ocurre en el escenario actual.
+   * true si la API informa otra página (nextCursor no null): hay más alertas, más antiguas, que
+   * no vinieron. Para pedirlas: filtrosPaginaSiguienteAlertas(filtros, respuesta.nextCursor).
    */
   readonly posiblementeIncompleta: boolean;
 }
@@ -60,7 +60,7 @@ export async function obtenerAlertas(
     consulta: {
       respuesta: resultado.respuesta,
       limite: ruta.limite,
-      posiblementeIncompleta: puedeHaberMasAlertas(resultado.respuesta, ruta.limite),
+      posiblementeIncompleta: hayMasAlertas(resultado.respuesta),
     },
   };
 }

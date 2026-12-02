@@ -68,8 +68,10 @@ function vista<Datos>(estado: EstadoFuente<Datos>): FuenteVista<Datos> {
  * así nunca hay dos consultas de la misma fuente a la vez. Cada fuente guarda su propio estado:
  * si una falla, conserva sus últimos datos válidos (desactualizados) y las demás siguen
  * actualizándose. Al desmontar se cancela todo y se descartan los resultados tardíos.
+ *
+ * `incluirResueltas: false` (detalle de un dispositivo, EA3-D2) omite la fuente de resueltas.
  */
-export function usePanel(): ResultadoUsePanel {
+export function usePanel({ incluirResueltas = true }: { readonly incluirResueltas?: boolean } = {}): ResultadoUsePanel {
   const [estado, setEstado] = useState<EstadoPanel>(ESTADO_INICIAL);
   const ciclo = useRef<CicloConsultas | null>(null);
 
@@ -85,27 +87,27 @@ export function usePanel(): ResultadoUsePanel {
       );
     }
 
-    const consultaCoordinada = crearConsultaCoordinada({
-      fuentes: {
-        servidores: {
-          cadaMs: 0,
-          consultar: obtenerServidores,
-          alRecibir: (resultado: ResultadoConsulta<RespuestaServidores>) => aplicar("servidores", resultado),
-        },
-        activas: {
-          cadaMs: 0,
-          consultar: (senal: AbortSignal) =>
-            obtenerAlertas(senal, FILTROS_ALERTAS_ACTIVAS).then(comoResultadoConsulta),
-          alRecibir: (resultado: ResultadoConsulta<ConsultaAlertas>) => aplicar("activas", resultado),
-        },
-        resueltas: {
-          cadaMs: INTERVALO_ALERTAS_RESUELTAS_MS,
-          consultar: (senal: AbortSignal) =>
-            obtenerAlertas(senal, FILTROS_ALERTAS_RESUELTAS).then(comoResultadoConsulta),
-          alRecibir: (resultado: ResultadoConsulta<ConsultaAlertas>) => aplicar("resueltas", resultado),
-        },
+    const base = {
+      servidores: {
+        cadaMs: 0,
+        consultar: obtenerServidores,
+        alRecibir: (resultado: ResultadoConsulta<RespuestaServidores>) => aplicar("servidores", resultado),
       },
-    });
+      activas: {
+        cadaMs: 0,
+        consultar: (senal: AbortSignal) => obtenerAlertas(senal, FILTROS_ALERTAS_ACTIVAS).then(comoResultadoConsulta),
+        alRecibir: (resultado: ResultadoConsulta<ConsultaAlertas>) => aplicar("activas", resultado),
+      },
+    };
+    const resueltas = {
+      cadaMs: INTERVALO_ALERTAS_RESUELTAS_MS,
+      consultar: (senal: AbortSignal) => obtenerAlertas(senal, FILTROS_ALERTAS_RESUELTAS).then(comoResultadoConsulta),
+      alRecibir: (resultado: ResultadoConsulta<ConsultaAlertas>) => aplicar("resueltas", resultado),
+    };
+    // EA3-D2: el detalle de un dispositivo no muestra el historial de resueltas y no lo consulta.
+    const consultaCoordinada: (senal: AbortSignal) => Promise<readonly string[]> = incluirResueltas
+      ? crearConsultaCoordinada({ fuentes: { ...base, resueltas } })
+      : crearConsultaCoordinada({ fuentes: base });
 
     const nuevoCiclo = crearCicloConsultas({
       intervaloMs: CONFIGURACION_ACTUALIZACION.intervaloMs,
@@ -120,7 +122,7 @@ export function usePanel(): ResultadoUsePanel {
       nuevoCiclo.detener();
       ciclo.current = null;
     };
-  }, []);
+  }, [incluirResueltas]);
 
   const consultar = useCallback(() => {
     ciclo.current?.consultarAhora();
