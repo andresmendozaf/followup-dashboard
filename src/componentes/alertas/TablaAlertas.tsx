@@ -1,4 +1,5 @@
 import { EtiquetaTipoDispositivo } from "@/componentes/servidores/EtiquetaTipoDispositivo";
+import { IdentificadorDispositivo } from "@/componentes/servidores/IdentificadorDispositivo";
 import type { Alerta } from "@/tipos/alertas";
 import { ETIQUETA_ESTADO_ALERTA } from "@/utilidades/alertas";
 import {
@@ -19,20 +20,42 @@ interface PropiedadesTablaAlertas {
   descripcion: string;
   /** daemonId del último inventario válido; null si se desconoce (entonces no se marca nada). */
   daemonIdsInventario?: readonly string[] | null;
+  /**
+   * EA3-D3: activas y resueltas en la misma lista (centro de alertas). Agrega las columnas
+   * Estado y Resuelta, y muestra la detección en forma absoluta.
+   */
+  mixta?: boolean;
+  /** EA3-D3: el dispositivo enlaza con su detalle (EA3-D2). */
+  enlaceDispositivo?: boolean;
 }
 
 const CLASES_CABECERA = "px-4 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400";
+
+/** Estado de la alerta con texto e icono (no solo color), tal como lo informa la API. */
+function EstadoAlertaVista({ alerta }: { alerta: Alerta }) {
+  const activa = alerta.status === "active";
+  return (
+    <span
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${
+        activa
+          ? "bg-rose-50 text-rose-800 ring-rose-600/25 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-400/30"
+          : "bg-slate-50 text-slate-700 ring-slate-400/40 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-600"
+      }`}
+    >
+      <span aria-hidden="true">{activa ? "●" : "✓"}</span>
+      {ETIQUETA_ESTADO_ALERTA[alerta.status]}
+    </span>
+  );
+}
 
 /**
  * Dispositivo asociado: identificador y tipo visual (deducido del daemonId). Si el inventario se
  * conoce y no contiene ese daemonId, se indica; la alerta se muestra igual, sin inventar un equipo.
  */
-function Dispositivo({ daemonId, enInventario }: { daemonId: string; enInventario: boolean | null }) {
+function Dispositivo({ daemonId, enInventario, enlace = false }: { daemonId: string; enInventario: boolean | null; enlace?: boolean }) {
   return (
     <div className="min-w-0">
-      <span className="block font-mono text-sm font-semibold [overflow-wrap:anywhere] text-slate-900 dark:text-slate-100">
-        {daemonId}
-      </span>
+      <IdentificadorDispositivo daemonId={daemonId} enlace={enlace} />
       <span className="mt-1 block">
         <EtiquetaTipoDispositivo daemonId={daemonId} />
       </span>
@@ -165,9 +188,12 @@ export function TablaAlertas({
   resueltas = false,
   descripcion,
   daemonIdsInventario = null,
+  mixta = false,
+  enlaceDispositivo = false,
 }: PropiedadesTablaAlertas) {
   const inventario = daemonIdsInventario === null ? null : new Set(daemonIdsInventario);
   const enInventario = (daemonId: string) => (inventario === null ? null : inventario.has(daemonId));
+  const conResolucion = resueltas || mixta;
   return (
     <>
       <ul aria-label={descripcion} className="grid gap-3 sm:grid-cols-2 lg:hidden">
@@ -176,7 +202,7 @@ export function TablaAlertas({
             <TarjetaAlerta
               alerta={alerta}
               referenciaIso={referenciaIso}
-              resueltas={resueltas}
+              resueltas={conResolucion}
               enInventario={enInventario(alerta.daemonId)}
             />
           </li>
@@ -194,13 +220,18 @@ export function TablaAlertas({
               <th scope="col" className={CLASES_CABECERA}>
                 Dispositivo
               </th>
+              {mixta && (
+                <th scope="col" className={CLASES_CABECERA}>
+                  Estado
+                </th>
+              )}
               <th scope="col" className={CLASES_CABECERA}>
                 Severidad
               </th>
               <th scope="col" className={CLASES_CABECERA}>
                 Detectada
               </th>
-              {resueltas && (
+              {conResolucion && (
                 <th scope="col" className={CLASES_CABECERA}>
                   Resuelta
                 </th>
@@ -218,17 +249,26 @@ export function TablaAlertas({
                   <span className="sr-only">, {ETIQUETA_ESTADO_ALERTA[alerta.status]}</span>
                 </th>
                 <td className="px-4 py-3 align-top">
-                  <Dispositivo daemonId={alerta.daemonId} enInventario={enInventario(alerta.daemonId)} />
+                  <Dispositivo daemonId={alerta.daemonId} enInventario={enInventario(alerta.daemonId)} enlace={enlaceDispositivo} />
                 </td>
+                {mixta && (
+                  <td className="px-4 py-3 align-top">
+                    <EstadoAlertaVista alerta={alerta} />
+                  </td>
+                )}
                 <td className="px-4 py-3 align-top">
                   <InsigniaSeveridad severidad={alerta.severity} />
                 </td>
                 <td className="px-4 py-3 align-top">
-                  <Deteccion alerta={alerta} referenciaIso={referenciaIso} relativa={!resueltas} />
+                  <Deteccion alerta={alerta} referenciaIso={referenciaIso} relativa={!conResolucion} />
                 </td>
-                {resueltas && (
+                {conResolucion && (
                   <td className="px-4 py-3 align-top">
-                    <Resolucion alerta={alerta} />
+                    {alerta.resolvedAt === null ? (
+                      <span className="text-sm text-slate-500 dark:text-slate-400">Sigue activa</span>
+                    ) : (
+                      <Resolucion alerta={alerta} />
+                    )}
                   </td>
                 )}
                 <td className="px-4 py-3 align-top">

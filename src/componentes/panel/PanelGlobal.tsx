@@ -10,6 +10,7 @@ import { formatearFechaHora, formatearHora, formatearIntervalo } from "@/utilida
 import { disponibilidadAlertas } from "@/utilidades/alertas";
 import { resumirServidores } from "@/utilidades/resumen";
 import { contarPorTipo } from "@/utilidades/tipoDispositivo";
+import { AccesosAreas } from "./AccesosAreas";
 import { BotonReintentar } from "./BotonReintentar";
 import { IndicadorConexionApi } from "./IndicadorConexionApi";
 import { MensajeEstado } from "./MensajeEstado";
@@ -27,6 +28,8 @@ interface PropiedadesPanelGlobal {
   origenDatos: OrigenDatos;
   /** Si se entrega, se muestra un botón "Reintentar" cuando una consulta falla. */
   alReintentar?: () => void;
+  /** EA3-D2: el inventario enlaza con el detalle de cada dispositivo (solo con datos reales). */
+  enlacesDetalle?: boolean;
   /** Actualización automática (solo con datos reales). */
   actualizacion?: {
     intervaloMs: number;
@@ -50,6 +53,7 @@ export function PanelGlobal({
   alertasResueltas,
   origenDatos,
   alReintentar,
+  enlacesDetalle = false,
   actualizacion,
 }: PropiedadesPanelGlobal) {
   const resumen = respuesta === null ? null : resumirServidores(respuesta.servers);
@@ -144,11 +148,14 @@ export function PanelGlobal({
         <ResumenAlertas activas={alertasActivas} />
       </section>
 
+      {enlacesDetalle && <AccesosAreas />}
+
       <SeccionAlertas
         activas={alertasActivas}
         resueltas={alertasResueltas}
         limiteResueltas={LIMITE_ALERTAS_RESUELTAS}
         daemonIdsInventario={respuesta === null ? null : respuesta.servers.map((servidor) => servidor.daemonId)}
+        enlaceCentro={enlacesDetalle}
         alReintentar={alReintentar}
         actualizacion={
           actualizacion === undefined
@@ -157,7 +164,7 @@ export function PanelGlobal({
         }
       />
 
-      <section aria-labelledby="titulo-inventario" className="flex flex-col gap-3">
+      <section id="inventario" aria-labelledby="titulo-inventario" className="flex scroll-mt-4 flex-col gap-3">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="titulo-inventario" className="text-lg font-semibold text-slate-900 dark:text-slate-50">
             Inventario de equipos
@@ -175,6 +182,7 @@ export function PanelGlobal({
           alertasActivas={alertasActivas}
           alReintentar={alReintentar}
           avisoReintento={avisoReintento}
+          enlacesDetalle={enlacesDetalle}
         />
       </section>
 
@@ -229,7 +237,8 @@ function ContenidoInventario({
   alertasActivas,
   alReintentar,
   avisoReintento,
-}: Pick<PropiedadesPanelGlobal, "respuesta" | "conexion" | "alertasActivas" | "alReintentar"> & {
+  enlacesDetalle,
+}: Pick<PropiedadesPanelGlobal, "respuesta" | "conexion" | "alertasActivas" | "alReintentar" | "enlacesDetalle"> & {
   avisoReintento: string;
 }) {
   if (respuesta === null) {
@@ -274,6 +283,7 @@ function ContenidoInventario({
       alertasActivas={datosAlertas === null ? null : datosAlertas.respuesta.alerts}
       disponibilidadAlertas={disponibilidadAlertas(datosAlertas !== null, esConexionFallida(alertasActivas.conexion))}
       horaAlertas={datosAlertas === null ? null : datosAlertas.respuesta.generatedAt}
+      enlacesDetalle={enlacesDetalle}
     />
   );
 }

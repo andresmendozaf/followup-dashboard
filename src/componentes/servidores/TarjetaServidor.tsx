@@ -4,6 +4,7 @@ import { formatearIntervalo } from "@/utilidades/formato";
 import { AvisoPasoAOffline, PrimerRegistro, UltimaComunicacion } from "./DetalleComunicacion";
 import { EtiquetaSimulado } from "./EtiquetaSimulado";
 import { EtiquetaTipoDispositivo } from "./EtiquetaTipoDispositivo";
+import { IdentificadorDispositivo } from "./IdentificadorDispositivo";
 import { IndicadorAlertasEquipo } from "./IndicadorAlertasEquipo";
 import { IndicadorPorcentaje } from "./IndicadorPorcentaje";
 import { InsigniaEstado } from "./InsigniaEstado";
@@ -14,14 +15,20 @@ interface PropiedadesTarjetaServidor {
   /** Alertas activas del equipo según /alerts; null si se desconocen. */
   alertas?: AlertasDispositivo | null;
   alertasDesactualizadas?: boolean;
+  /** EA3-D2: el identificador enlaza con el detalle del dispositivo. */
+  enlaceDetalle?: boolean;
 }
 
-/** Un equipo en formato de tarjeta, para móviles y tabletas (menos de 1024 px). */
+/**
+ * Un equipo en formato de tarjeta: inventario en pantallas menores de 1024 px y estado actual
+ * en el detalle del dispositivo (EA3-D2).
+ */
 export function TarjetaServidor({
   servidor,
   referenciaIso,
   alertas = null,
   alertasDesactualizadas = false,
+  enlaceDetalle = false,
 }: PropiedadesTarjetaServidor) {
   const { resources } = servidor.latestReport;
   const esOffline = servidor.status === "offline";
@@ -31,8 +38,8 @@ export function TarjetaServidor({
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {/* Sin truncar: el sufijo (-pc-NN, -cam-NN) es lo que distingue a cada dispositivo. */}
-          <h3 className="font-mono text-sm font-semibold [overflow-wrap:anywhere] text-slate-900 dark:text-slate-100">
-            {servidor.daemonId}
+          <h3>
+            <IdentificadorDispositivo daemonId={servidor.daemonId} enlace={enlaceDetalle} />
           </h3>
           <div className="mt-1">
             <EtiquetaTipoDispositivo daemonId={servidor.daemonId} />

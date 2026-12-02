@@ -1,6 +1,13 @@
 # FollowUP `followup-dashboard`: cierre de la etapa A3
 
-**Estado de este documento: propuesta de cierre.** A3.10 y la etapa A3 se considerarán cerradas solo con la aprobación explícita del responsable del proyecto.
+> **Documento histórico (2026-11-04).** Refleja el estado del dashboard al cerrar A3: un solo equipo y sin alertas. Lo superaron las etapas D1–D5 (2026-11-23), que incorporaron:
+> - los 10 dispositivos simulados (computadores y cámaras IP);
+> - las alertas persistentes y las anomalías de `GET /api/v1/alerts`;
+> - el polling coordinado y los filtros.
+>
+> Por eso ya **no son vigentes** las filas de este documento que declaran fuera de alcance las «Alertas y umbrales de hardware», las «Cámaras» o la «Simulación de varios equipos». El estado actual está en el [README](../README.md), la [arquitectura](arquitectura.md) y [Pruebas y evidencias](pruebas-y-evidencias.md).
+
+**Estado de este documento en su fecha: propuesta de cierre.** A3.10 y la etapa A3 se considerarán cerradas solo con la aprobación explícita del responsable del proyecto.
 
 ## 1. Resumen
 

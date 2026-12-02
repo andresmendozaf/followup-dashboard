@@ -37,6 +37,22 @@ function esObjeto(valor: unknown): valor is Objeto {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
 
+/** Longitud máxima de un cursor que acepta la API en `before` (MAX_CURSOR_LENGTH y MAX_ALERT_CURSOR_LENGTH). */
+export const LONGITUD_MAXIMA_CURSOR = 512;
+
+/**
+ * nextCursor de una respuesta paginada: null, o un texto no vacío. El contenido es opaco: no se
+ * decodifica ni se valida su formato interno.
+ */
+export function esCursorRespuesta(valor: unknown): valor is string | null {
+  return valor === null || (typeof valor === "string" && valor.length > 0);
+}
+
+/** Cursor que se puede enviar en `before`: texto no vacío de hasta 512 caracteres (opaco). */
+export function esCursorEnviable(valor: unknown): valor is string {
+  return typeof valor === "string" && valor.length > 0 && valor.length <= LONGITUD_MAXIMA_CURSOR;
+}
+
 /** Fecha ISO UTC con "Z" que además corresponde a un instante real (rechaza, por ejemplo, el mes 13). */
 export function esFechaIsoUtc(valor: unknown): valor is string {
   return typeof valor === "string" && PATRON_ISO_UTC.test(valor) && !Number.isNaN(Date.parse(valor));
@@ -99,6 +115,10 @@ export function validarRespuestaAlertas(cuerpo: unknown): ResultadoValidacionAle
   if (!Array.isArray(cuerpo.alerts)) {
     return { valida: false, problema: "alerts no es una lista" };
   }
+  // EA3-A3: nextCursor está siempre presente; es un texto opaco o null (no hay más páginas).
+  if (!esCursorRespuesta(cuerpo.nextCursor)) {
+    return { valida: false, problema: "nextCursor ausente o distinto de texto/null" };
+  }
 
   const identificadoresVistos = new Set<string>();
   // La API garantiza como máximo una alerta activa por equipo y tipo (índice alerts_one_active).
@@ -134,7 +154,7 @@ export function validarRespuestaAlertas(cuerpo: unknown): ResultadoValidacionAle
 // Filtros de la consulta (AlertQueryDto de la API). Se validan antes de enviar la consulta:
 // la API respondería 400 ante cualquier valor inválido.
 
-/** Máximo que admite la API por consulta (MAX_ALERTS_LIMIT). No hay cursor ni paginación. */
+/** Máximo que admite la API por consulta (MAX_ALERTS_LIMIT). Para más, se pagina con nextCursor. */
 export const LIMITE_MAXIMO_ALERTAS = 500;
 /** Límite que aplica la API si no se indica (DEFAULT_ALERTS_LIMIT); el dashboard siempre lo envía explícito. */
 export const LIMITE_PREDETERMINADO_ALERTAS = 100;
@@ -158,12 +178,12 @@ export type ResultadoRutaAlertas =
   | { readonly valida: false; readonly problema: string };
 
 /**
- * Valida los filtros y construye la ruta con parámetros, en un orden fijo.
- * `limit` se envía siempre (por defecto 100, igual que la API) para saber cuántas alertas
- * como máximo puede traer la respuesta.
+ * Valida los filtros y construye la ruta con parámetros, en un orden fijo. Los filtros ausentes
+ * se omiten. `limit` se envía siempre (por defecto 100, igual que la API). `before` (cursor
+ * opaco) se envía tal cual, codificado por URLSearchParams; no se interpreta.
  */
 export function construirRutaAlertas(filtros: FiltrosAlertas = {}): ResultadoRutaAlertas {
-  const { status, daemonId, kind, severity, from, to } = filtros;
+  const { status, daemonId, kind, severity, from, to, activeFrom, activeTo, before } = filtros;
   const limite = filtros.limit ?? LIMITE_PREDETERMINADO_ALERTAS;
 
   if (status !== undefined && !esEstadoAlerta(status)) return { valida: false, problema: "status inválido" };
@@ -179,8 +199,21 @@ export function construirRutaAlertas(filtros: FiltrosAlertas = {}): ResultadoRut
   if (from !== undefined && to !== undefined && Date.parse(from) > Date.parse(to)) {
     return { valida: false, problema: "from no puede ser posterior a to" };
   }
+  if (activeFrom !== undefined && !esFechaIsoUtc(activeFrom)) {
+    return { valida: false, problema: "activeFrom no es una fecha ISO UTC" };
+  }
+  if (activeTo !== undefined && !esFechaIsoUtc(activeTo)) {
+    return { valida: false, problema: "activeTo no es una fecha ISO UTC" };
+  }
+  // Período semiabierto: no puede estar vacío (ACTIVE_RANGE_MESSAGE de la API).
+  if (activeFrom !== undefined && activeTo !== undefined && !(Date.parse(activeFrom) < Date.parse(activeTo))) {
+    return { valida: false, problema: "activeFrom debe ser anterior a activeTo" };
+  }
   if (!Number.isInteger(limite) || limite < 1 || limite > LIMITE_MAXIMO_ALERTAS) {
     return { valida: false, problema: `limit debe ser un entero entre 1 y ${LIMITE_MAXIMO_ALERTAS}` };
+  }
+  if (before !== undefined && !esCursorEnviable(before)) {
+    return { valida: false, problema: `before debe ser un cursor no vacío de hasta ${LONGITUD_MAXIMA_CURSOR} caracteres` };
   }
 
   const parametros = new URLSearchParams();
@@ -190,14 +223,29 @@ export function construirRutaAlertas(filtros: FiltrosAlertas = {}): ResultadoRut
   if (severity !== undefined) parametros.set("severity", severity);
   if (from !== undefined) parametros.set("from", from);
   if (to !== undefined) parametros.set("to", to);
+  if (activeFrom !== undefined) parametros.set("activeFrom", activeFrom);
+  if (activeTo !== undefined) parametros.set("activeTo", activeTo);
   parametros.set("limit", String(limite));
+  if (before !== undefined) parametros.set("before", before);
   return { valida: true, ruta: `${RUTA_ALERTAS}?${parametros.toString()}`, limite };
 }
 
 /**
- * true si la respuesta alcanzó el límite pedido: puede haber más alertas que cumplan los filtros
- * y no vinieron (la API devuelve las de detección más reciente). Para recorrer el historial
- * hay que acotar con from/to.
+ * Filtros de la página siguiente: los mismos de la consulta (la API exige que coincidan) más
+ * `before` = nextCursor recibido. El cursor se propaga tal cual, sin interpretarlo.
+ */
+export function filtrosPaginaSiguienteAlertas(filtros: FiltrosAlertas, nextCursor: string): FiltrosAlertas {
+  return { ...filtros, before: nextCursor };
+}
+
+/** true si la API informa otra página (nextCursor no null). Es el criterio exacto desde EA3-A3. */
+export function hayMasAlertas(respuesta: RespuestaAlertas): boolean {
+  return respuesta.nextCursor !== null;
+}
+
+/**
+ * Heurística anterior a EA3-A3: true si la respuesta alcanzó el límite pedido. Se conserva por
+ * compatibilidad; el criterio exacto es hayMasAlertas (nextCursor), que usa obtenerAlertas.
  */
 export function puedeHaberMasAlertas(respuesta: RespuestaAlertas, limite: number): boolean {
   return respuesta.alerts.length >= limite;

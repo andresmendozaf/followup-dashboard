@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "description": "EA3-D5 demostración controlada: CPU de cam-03 y RAM de pc-02 sobre el umbral en los ticks 3-12 y recuperación en 13-15; cam-07 desconectada en los ticks 10-15 y reconexión automática en el 16; sin anomalías automáticas",
+  "seed": 20261130,
+  "disconnections": [
+    { "device": "followup-local-01-cam-07", "fromTick": 10, "toTick": 15 }
+  ],
+  "trends": [
+    { "device": "followup-local-01-cam-03", "metric": "cpu", "fromTick": 1, "toTick": 2, "fromValue": 45, "toValue": 70 },
+    { "device": "followup-local-01-cam-03", "metric": "cpu", "fromTick": 3, "toTick": 12, "fromValue": 93, "toValue": 93, "noise": 1.5 },
+    { "device": "followup-local-01-cam-03", "metric": "cpu", "fromTick": 13, "toTick": 15, "fromValue": 50, "toValue": 35 },
+    { "device": "followup-local-01-pc-02", "metric": "memory", "fromTick": 1, "toTick": 2, "fromValue": 55, "toValue": 75 },
+    { "device": "followup-local-01-pc-02", "metric": "memory", "fromTick": 3, "toTick": 12, "fromValue": 92, "toValue": 92, "noise": 1 },
+    { "device": "followup-local-01-pc-02", "metric": "memory", "fromTick": 13, "toTick": 15, "fromValue": 60, "toValue": 50 }
+  ],
+  "anomalies": { "rate": 0 }
+}

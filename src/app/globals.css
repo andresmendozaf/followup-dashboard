@@ -4,6 +4,11 @@
 :root {
   --background: #f8fafc; /* slate-50 */
   --foreground: #0f172a; /* slate-900 */
+  /* Gráficos históricos (EA3-D2). Serie validada con el validador de paletas: contraste ≥ 3:1,
+     banda de luminosidad y croma sobre la superficie de la tarjeta (blanca / slate-900). */
+  --grafico-serie: #0284c7; /* sky-600 */
+  --grafico-rejilla: #e2e8f0; /* slate-200 */
+  --grafico-texto: #64748b; /* slate-500 */
 }
 
 @theme inline {
@@ -18,6 +23,9 @@
   :root {
     --background: #020617; /* slate-950 */
     --foreground: #f1f5f9; /* slate-100 */
+    --grafico-serie: #0ea5e9; /* sky-500: sky-400 quedaba fuera de la banda de luminosidad en oscuro */
+    --grafico-rejilla: #1e293b; /* slate-800 */
+    --grafico-texto: #94a3b8; /* slate-400 */
   }
 }
 

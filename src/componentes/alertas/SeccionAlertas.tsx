@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { RUTA_CENTRO_ALERTAS } from "@/utilidades/rutas";
 import { BotonReintentar } from "@/componentes/panel/BotonReintentar";
 import { GrupoOpciones } from "@/componentes/panel/GrupoOpciones";
 import { MensajeEstado } from "@/componentes/panel/MensajeEstado";
@@ -28,6 +30,8 @@ interface PropiedadesSeccionAlertas {
   alReintentar?: () => void;
   /** Periodicidad de cada consulta (solo con datos reales). */
   actualizacion?: { intervaloActivasMs: number; intervaloResueltasMs: number };
+  /** EA3-D3: enlace al centro de alertas (solo con datos reales). */
+  enlaceCentro?: boolean;
 }
 
 const OPCIONES_ESTADO = [
@@ -60,20 +64,31 @@ export function SeccionAlertas({
   daemonIdsInventario,
   alReintentar,
   actualizacion,
+  enlaceCentro = false,
 }: PropiedadesSeccionAlertas) {
   const [filtros, setFiltros] = useState<FiltrosAlertasPanel>(FILTROS_ALERTAS_INICIALES);
   const visibles = gruposAlertasVisibles(filtros.estado);
 
   return (
     <section aria-labelledby="titulo-alertas" className="flex flex-col gap-5">
-      <div>
-        <h2 id="titulo-alertas" className="text-lg font-semibold text-slate-900 dark:text-slate-50">
-          Alertas
-        </h2>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-          Las abre y las resuelve followup-api (umbrales de CPU, RAM y disco, y pérdida de conectividad). El dashboard
-          solo las muestra.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 id="titulo-alertas" className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+            Alertas
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            Las abre y las resuelve followup-api (umbrales de CPU, RAM y disco, y pérdida de conectividad). El dashboard
+            solo las muestra.
+          </p>
+        </div>
+        {enlaceCentro && (
+          <Link
+            href={RUTA_CENTRO_ALERTAS}
+            className="text-sm font-medium text-sky-700 underline underline-offset-4 hover:text-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:text-sky-300 dark:hover:text-sky-200"
+          >
+            Abrir el centro de alertas →
+          </Link>
+        )}
       </div>
 
       <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-900">

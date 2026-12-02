@@ -4,6 +4,7 @@ import { formatearIntervalo } from "@/utilidades/formato";
 import { AvisoPasoAOffline, PrimerRegistro, UltimaComunicacion } from "./DetalleComunicacion";
 import { EtiquetaSimulado } from "./EtiquetaSimulado";
 import { EtiquetaTipoDispositivo } from "./EtiquetaTipoDispositivo";
+import { IdentificadorDispositivo } from "./IdentificadorDispositivo";
 import { IndicadorAlertasEquipo } from "./IndicadorAlertasEquipo";
 import { IndicadorPorcentaje } from "./IndicadorPorcentaje";
 import { InsigniaEstado } from "./InsigniaEstado";
@@ -17,6 +18,8 @@ interface PropiedadesTablaServidores {
   alertasPorDispositivo?: ReadonlyMap<string, AlertasDispositivo> | null;
   /** Las alertas provienen de una consulta anterior a un fallo. */
   alertasDesactualizadas?: boolean;
+  /** EA3-D2: el identificador enlaza con el detalle del dispositivo (solo con datos reales). */
+  enlaceDetalle?: boolean;
 }
 
 const CLASES_CABECERA = "px-4 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400";
@@ -31,6 +34,7 @@ export function TablaServidores({
   referenciaIso,
   alertasPorDispositivo = null,
   alertasDesactualizadas = false,
+  enlaceDetalle = false,
 }: PropiedadesTablaServidores) {
   const alertasDe = (daemonId: string) =>
     alertasPorDispositivo === null ? null : alertasDeDispositivo(alertasPorDispositivo, daemonId);
@@ -44,6 +48,7 @@ export function TablaServidores({
               referenciaIso={referenciaIso}
               alertas={alertasDe(servidor.daemonId)}
               alertasDesactualizadas={alertasDesactualizadas}
+              enlaceDetalle={enlaceDetalle}
             />
           </li>
         ))}
@@ -107,9 +112,7 @@ export function TablaServidores({
                     scope="row"
                     className="px-4 py-3 text-left align-top"
                   >
-                    <span className="block font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      {servidor.daemonId}
-                    </span>
+                    <IdentificadorDispositivo daemonId={servidor.daemonId} enlace={enlaceDetalle} />
                     <span className="mt-1 block">
                       <EtiquetaTipoDispositivo daemonId={servidor.daemonId} />
                     </span>

@@ -261,10 +261,12 @@ function crearConsultaAlertas(alertas: readonly Alerta[], limite: number, genera
     a.detectedAt !== b.detectedAt ? (a.detectedAt < b.detectedAt ? 1 : -1) : a.id < b.id ? 1 : -1,
   );
   const recortadas = ordenadas.slice(0, limite);
+  // Como la API (EA3-A3): nextCursor solo si quedan alertas; su contenido es opaco (aquí, ficticio).
+  const nextCursor = ordenadas.length > limite ? `cursor-demostrativo-${limite}` : null;
   return {
-    respuesta: { generatedAt: generadoEn, alerts: recortadas },
+    respuesta: { generatedAt: generadoEn, alerts: recortadas, nextCursor },
     limite,
-    posiblementeIncompleta: recortadas.length >= limite,
+    posiblementeIncompleta: nextCursor !== null,
   };
 }
 
