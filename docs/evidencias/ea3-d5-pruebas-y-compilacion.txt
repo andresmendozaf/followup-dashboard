@@ -1,0 +1,243 @@
+EA3-D5 · regresión y compilación final · 2026-12-01T00:44:43.6244538Z · node v26.13.1 · npm 11.20.0
+
+== npm test
+✔ etiquetas de los tipos de alerta del contrato (0.7599ms)
+✔ etiquetas de severidades y estados (0.0967ms)
+✔ solo offline es una alerta de conectividad (0.0966ms)
+✔ conteos de alertas activas: total, conectividad y rendimiento (0.1098ms)
+✔ sin alertas activas, los conteos son cero (solo con una respuesta válida) (0.4228ms)
+✔ nextCursor es obligatorio: texto opaco no vacío o null (1.0609ms)
+✔ hay más alertas solo si la API entrega nextCursor (criterio exacto, no por cantidad) (0.1735ms)
+✔ las consultas existentes del dashboard no cambian (0.4927ms)
+✔ solapamiento: activeFrom y activeTo opcionales, en orden fijo y período no vacío (0.2995ms)
+✔ paginación: before opaco al final, mismos filtros y limit puede cambiar (0.97ms)
+✔ histórico: primera página, página siguiente con el cursor opaco y última página sin cursor (1.6892ms)
+✔ histórico: un dispositivo sin muestras en el rango devuelve una lista vacía, no un error (0.4804ms)
+✔ 404 de un dispositivo inexistente se informa como no-encontrado, sin culpar a la configuración (0.6019ms)
+✔ 400 conserva los motivos de la API (por ejemplo, un cursor de otra consulta) (0.3156ms)
+✔ errores previstos: 503, 500, red, tiempo agotado, JSON y estructura inválidos (0.7456ms)
+✔ parámetros inválidos no generan ninguna solicitud (0.152ms)
+✔ cancelación: una consulta cancelada no es un error (0.248ms)
+✔ configuración inválida: no consulta (0.152ms)
+✔ salud: 200 ok y 503 con la clasificación de almacenamiento no disponible (0.1947ms)
+✔ consulta al iniciar y programa la siguiente solo después de terminar la anterior (6.3398ms)
+✔ no hay consultas superpuestas: consultarAhora durante una consulta se ignora (3.8063ms)
+✔ detener cancela la consulta en curso, limpia el temporizador y no entrega resultados tardíos (2.6902ms)
+✔ detener con el ciclo en espera limpia el temporizador (1.2688ms)
+✔ tras un fallo el ciclo sigue y entrega la recuperación (1.8889ms)
+✔ si la consulta lanza una excepción, el ciclo no se detiene (0.8616ms)
+✔ pestaña oculta: pausa; al volver consulta de inmediato y sin duplicados (1.7791ms)
+✔ se oculta con una consulta en curso: al terminar no programa otra (0.3174ms)
+✔ iniciar dos veces no crea dos ciclos (0.1636ms)
+✔ devuelve la respuesta validada y consulta la URL con GET, sin caché ni Authorization (2.5355ms)
+✔ no consulta si la configuración es inválida (0.1611ms)
+✔ clasifica los errores HTTP (1.3444ms)
+✔ conserva el mensaje 404 de /api/v1/servers (0.4041ms)
+✔ clasifica un fallo de red como sin respuesta, sin detalles internos (0.4831ms)
+✔ agota el tiempo máximo si la API no responde (32.352ms)
+✔ el tiempo máximo predeterminado es de 10 s (3.0425ms)
+✔ agota el tiempo máximo también mientras llega el cuerpo (0.5746ms)
+✔ clasifica un cuerpo que no es JSON (0.7015ms)
+✔ clasifica un JSON que no cumple el contrato e indica el problema (0.7526ms)
+✔ una consulta cancelada por quien llama no es un error (0.7697ms)
+✔ EA3: un 400 conserva los motivos de la API, acotados, y tolera cuerpos sin ellos (1.3907ms)
+✔ EA3: 404 de un recurso declarado se informa como no-encontrado; sin declararlo, como antes (0.4235ms)
+✔ una cancelación mientras llega el cuerpo tampoco es un error (0.6264ms)
+✔ histórico: sin filtros omite todos los parámetros (la API aplica sus valores predeterminados) (1.4489ms)
+✔ histórico: filtros combinados en orden fijo y fechas tal cual el contrato (0.4883ms)
+✔ histórico: límites del contrato para limit (1 a 2880, entero) (1.2788ms)
+✔ rangos: fechas ISO UTC con Z y from < to (semiabierto: from = to es vacío) (0.4827ms)
+✔ cursores: se envían opacos, codificados y sin interpretarlos; la página siguiente conserva los filtros (0.668ms)
+✔ daemonId: patrón del contrato, codificación del segmento y rechazo de '.' y '..' (0.1367ms)
+✔ estadísticas: bucket del enumerado y máximo de 1000 intervalos con la alineación UTC del contrato (0.1455ms)
+✔ completitud: como máximo 31 días (31 días exactos son válidos) (0.0838ms)
+✔ servidores y alertas activas cada 5 s; resueltas cada 30 s, con un único ciclo (4.2377ms)
+✔ la periodicidad de 30 s se mide desde el inicio de la consulta anterior de esa fuente (0.4337ms)
+✔ no hay consultas superpuestas: la siguiente ronda espera a la fuente más lenta (0.7765ms)
+✔ cada fuente entrega su resultado al llegar, sin esperar a las demás (0.4566ms)
+✔ fallos independientes: si /alerts falla, servidores sigue actualizándose y luego se recuperan (0.5341ms)
+✔ una fuente que lanza una excepción no detiene a las demás ni al ciclo (0.4296ms)
+✔ detener cancela todas las consultas en curso y descarta los resultados tardíos (0.3558ms)
+✔ cada montaje crea un coordinador nuevo: vuelve a consultar las resueltas al iniciar (0.531ms)
+✔ consulta única: una respuesta tardía fuera de orden no reemplaza a la más reciente (4.2717ms)
+✔ consulta única: cancelar descarta el resultado y no hay temporizadores (0.4588ms)
+✔ consulta única: una consulta que lanza no rompe la vista (0.3183ms)
+✔ gráfico: un intervalo sin muestras corta la línea; 0 es un valor y se dibuja (0.4964ms)
+✔ gráfico: usa los valores de la API sin recalcularlos y ubica cada intervalo en su centro (0.2133ms)
+✔ gráfico: escalas, rutas SVG y punto más cercano para la cruz de lectura (0.2157ms)
+✔ gráfico: marcas de tiempo legibles, alineadas a la hora local y dentro del rango (0.1741ms)
+✔ navegación: el inventario enlaza con /dispositivos/{daemonId} y el detalle vuelve al inventario (0.5634ms)
+✔ navegación: segmentos inválidos o peligrosos no llegan a una consulta (0.1084ms)
+✔ enlaces al centro de alertas: solo filtros admitidos y valores válidos (0.4756ms)
+✔ períodos predefinidos: from/to explícitos, to truncado al segundo e intervalo aceptado por la API (3.2544ms)
+✔ intervalos válidos según la regla de 1000 del contrato e intervalo sugerido legible (0.4315ms)
+✔ período personalizado: hora local a ISO UTC, validaciones e intervalo aceptado (0.7397ms)
+✔ paginación por cursor: primera página sin before, avance, retroceso, fin y reinicio (0.3642ms)
+✔ sin filtros: solo el tamaño de página; la consulta no envía filtros vacíos (1.1092ms)
+✔ filtros individuales del contrato: estado, dispositivo, tipo y severidad (0.1223ms)
+✔ filtros combinados en una sola consulta, en el orden del contrato (0.1508ms)
+✔ consulta por detección: from y to incluidos sobre detectedAt (iguales es válido) (2.7332ms)
+✔ solapamiento: activeFrom/activeTo semiabierto, distinto de la detección (0.6572ms)
+✔ fechas inválidas y tamaños no admitidos se rechazan sin consultar, con todos los motivos (0.2119ms)
+✔ cambiar un filtro cambia la clave (reinicia la paginación); el cursor no forma parte de ella (0.3053ms)
+✔ paginación: la página siguiente repite exactamente los filtros y agrega el cursor opaco (0.5465ms)
+✔ filtros iniciales desde un enlace y descripción legible de lo aplicado (0.7455ms)
+✔ salud: sin respuesta todavía se informa «comprobando», no un estado inventado (0.7096ms)
+✔ salud: 200 ok es operativa; 503 es un problema informado por una API accesible (0.1471ms)
+✔ salud: red y tiempo agotado son API inaccesible, distinta de un problema informado (0.3896ms)
+✔ salud: la recuperación vuelve a operativa y conserva la última comprobación satisfactoria (0.1764ms)
+✔ salud: registro de la sesión, más reciente primero, acotado; las canceladas no cuentan (0.1636ms)
+✔ completitud: el porcentaje se muestra tal como lo entrega la API y null nunca es 0 (2.1129ms)
+✔ completitud: indeterminada y sin muestras esperadas explican por qué no hay porcentaje (0.217ms)
+✔ completitud: períodos sin reportes según la API, con truncamiento y notas (0.6649ms)
+✔ completitud: cada limitación y evaluación del contrato tiene texto (0.1821ms)
+✔ completitud: período de hasta 31 días (límite de la API), con inicio anterior al término (0.1416ms)
+✔ consultarConLimite: respeta el máximo simultáneo, conserva el orden y se detiene al cancelar (38.5081ms)
+✔ rutas de Salud operativa (0.4044ms)
+✔ validación de NEXT_PUBLIC_INTERVALO_ACTUALIZACION_MS (0.638ms)
+✔ NEXT_PUBLIC_URL_API acepta solo el origen http(s) y lo normaliza (0.475ms)
+✔ NEXT_PUBLIC_URL_API rechaza valores incorrectos con un mensaje que nombra la variable (0.1893ms)
+✔ el mensaje de error no repite una URL con credenciales (0.0698ms)
+✔ los identificadores de escenario son únicos (0.6358ms)
+✔ todas las respuestas demostrativas cumplen los contratos de /servers y /alerts (2.1772ms)
+✔ el historial de resueltas nunca supera las últimas 20 y se identifica como limitado (1.0848ms)
+✔ inventario completo: 11 registros (2 computadores, 8 cámaras y el histórico) con alertas de ambos tipos (0.5353ms)
+✔ las alertas de conectividad corresponden a equipos offline según la API (0.2883ms)
+✔ cubre CPU, RAM y disco, y el escenario sin alertas (0.2338ms)
+✔ fallo exclusivo de /alerts: inventario correcto, activas desactualizadas y resueltas desconocidas (0.28ms)
+✔ alertas desconocidas: inventario correcto y alertas nunca obtenidas (0.1592ms)
+✔ divergencias: alerta offline en un equipo online y alerta sin dispositivo en el inventario (0.3273ms)
+✔ fallo exclusivo de /servers: alertas correctas sin inventario (0.2714ms)
+✔ estado inicial: cargando y sin datos (0.8132ms)
+✔ una respuesta válida guarda los datos y la hora de la última actualización (0.1488ms)
+✔ un fallo conserva los últimos datos válidos y su hora, y los marca como desactualizados (0.129ms)
+✔ un fallo sin datos previos no inventa datos (0.1944ms)
+✔ conserva la clasificación de fallos: red y tiempo agotado son sin conexión; el resto, error de consulta (0.2992ms)
+✔ una consulta cancelada no cambia el estado (0.0869ms)
+✔ recuperación: reemplaza los datos e indica la reconexión durante 30 s (1.8497ms)
+✔ asocia las alertas activas por daemonId y cuenta las de cada dispositivo (1.8489ms)
+✔ resalta CPU, RAM y disco solo con la alerta del tipo correspondiente (0.2889ms)
+✔ la alerta offline se indica aparte y no cambia el status de /servers (0.2945ms)
+✔ ignora las alertas resueltas al relacionarlas con los dispositivos (0.5246ms)
+✔ sin umbrales locales: el resaltado depende solo de las alertas, no de los porcentajes (0.5047ms)
+✔ identifica alertas sin dispositivo en el inventario, sin descartarlas (0.4712ms)
+✔ disponibilidad de alertas: desconocida, desactualizada o disponible (0.2115ms)
+✔ filtros individuales del inventario: estado, tipo y alertas (0.5905ms)
+✔ filtros combinados (Y lógico) (0.1651ms)
+✔ resultados vacíos por filtro e inventario vacío (0.122ms)
+✔ con alertas desconocidas, «con alertas activas» no afirma nada y los demás filtros siguen funcionando (0.1276ms)
+✔ los filtros no modifican los datos originales y devuelven listas nuevas (0.1835ms)
+✔ detecta si hay filtros de inventario aplicados (0.0936ms)
+✔ filtros del panel de alertas: grupos activas, resueltas y todas las disponibles (0.0939ms)
+✔ filtro por categoría: conectividad y rendimiento, en activas y en resueltas (0.2466ms)
+✔ el código del dashboard no compara métricas con umbrales propios (31.7432ms)
+✔ clasifica computadores y cámaras IP por el sufijo completo (0.7009ms)
+✔ no asume un prefijo fijo (0.0888ms)
+✔ deja sin clasificar el registro histórico y los identificadores que no cumplen el sufijo (0.154ms)
+✔ nombres visibles de cada tipo (0.3701ms)
+✔ resumen con los 10 dispositivos (0.1626ms)
+✔ resumen con 11 registros: los 10 dispositivos y el histórico sin clasificar (0.128ms)
+✔ inventario vacío (0.0827ms)
+✔ los conteos se calculan con cualquier cantidad y siempre suman el total (0.0753ms)
+✔ el tipo no altera el estado: online/offline sale solo del status de la API (0.1664ms)
+✔ porcentaje con un decimal y coma de español de Chile, incluidos los extremos (2.5044ms)
+✔ fecha y hora en formato de 24 horas (0.1624ms)
+✔ tiempo transcurrido respecto de la referencia de la API (1.0425ms)
+✔ tiempo restante hasta offlineAt; null si ya pasó (0.1149ms)
+✔ intervalo y duración (0.0859ms)
+✔ desfase de reloj: mismo umbral estricto que la API (más de 5 minutos) (0.069ms)
+✔ el resumen solo cuenta el status entregado por la API (0.4228ms)
+✔ acepta anomalías y conectividad, activas y resueltas, y devuelve el mismo contenido (1.0678ms)
+✔ acepta una lista vacía de alertas (0.1091ms)
+✔ acepta resolvedAt igual a detectedAt, porcentajes extremos y campos adicionales (0.1022ms)
+✔ rechaza cuerpos que no tienen la forma del contrato (0.1202ms)
+✔ rechaza enumeraciones desconocidas (0.1621ms)
+✔ rechaza la severidad que no corresponde al tipo (0.0733ms)
+✔ rechaza campos obligatorios ausentes (0.1454ms)
+✔ rechaza identificadores inválidos o repetidos (0.1371ms)
+✔ rechaza dos alertas activas del mismo tipo para un equipo, pero no resueltas (0.1068ms)
+✔ rechaza porcentajes inválidos en anomalías, sin convertirlos en 0 (0.2344ms)
+✔ rechaza valor o umbral en una alerta offline (0.1247ms)
+✔ exige coherencia entre status y resolvedAt (0.0827ms)
+✔ rechaza fechas que no son ISO UTC estrictas o no existen (0.0866ms)
+✔ la consulta inicial pide todas las alertas activas con el límite máximo (0.4523ms)
+✔ construye filtros combinados en orden fijo y envía siempre limit (0.2354ms)
+✔ rechaza filtros que la API respondería con 400 (0.1359ms)
+✔ advierte que la lista puede estar incompleta solo si alcanza el límite (0.0705ms)
+✔ histórico: acepta una página con cursor y la última página (nextCursor null) (0.9074ms)
+✔ histórico: acepta un dispositivo sin muestras en el rango (lista vacía, no es un error) (0.1484ms)
+✔ histórico: rechaza estructuras malformadas (0.2401ms)
+✔ histórico: rechaza reportes inválidos, fuera del rango o desordenados (0.1883ms)
+✔ disponibilidad: valida nulos, enumeración y la relación sin muestras ⇒ not-retained (0.1854ms)
+✔ estadísticas: acepta la serie densa, con intervalos vacíos en null y ceros medidos (0.2255ms)
+✔ estadísticas: acepta intervalos parciales en los extremos de un rango no alineado (0.4211ms)
+✔ estadísticas: no confunde 0 con null (0.2216ms)
+✔ estadísticas: rechaza enumeraciones, conteos, órdenes y series inválidas (0.2108ms)
+✔ completitud: acepta el ejemplo del contrato (full, 80 %, dos períodos sin reportes) (0.3151ms)
+✔ completitud: preserva null en lo indeterminado y no lo convierte en 0 % (0.1187ms)
+✔ completitud: acepta partial por retención y no-expected-samples (0 esperadas, porcentaje null) (0.103ms)
+✔ completitud: rechaza relaciones del contrato incumplidas (0.1732ms)
+✔ completitud: valida períodos sin reportes, su orden y el truncado (0.1449ms)
+✔ salud: solo acepta { status: "ok" } (0.4484ms)
+✔ acepta una respuesta válida y devuelve el mismo contenido (1.1594ms)
+✔ acepta una lista vacía de equipos (0.1365ms)
+✔ acepta los valores extremos 0 y 100 (0.0888ms)
+✔ tolera campos adicionales no usados por la interfaz (0.0763ms)
+✔ rechaza métricas que incumplen el contrato, sin convertirlas en 0 (0.2834ms)
+✔ rechaza un equipo sin último reporte o con estado desconocido (0.1006ms)
+✔ rechaza daemonId repetidos e indica la posición (0.6115ms)
+✔ rechaza cuerpos que no tienen la forma del contrato (0.1743ms)
+ℹ tests 186
+ℹ suites 0
+ℹ pass 186
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 812.9547
+exit 0
+
+== npx tsc --noEmit
+exit 0
+
+== npm run lint
+
+> followup-dashboard@0.1.0 lint
+> eslint
+
+exit 0
+
+== npm run build
+
+> followup-dashboard@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 33ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 649ms
+  Running TypeScript ...
+  Finished TypeScript in 1095ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/7) ...
+  Generating static pages using 7 workers (1/7) 
+  Generating static pages using 7 workers (3/7) 
+  Generating static pages using 7 workers (5/7) 
+✓ Generating static pages using 7 workers (7/7) in 198ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /alertas
+├ ƒ /demostracion
+├ ƒ /dispositivos/[daemonId]
+└ ƒ /salud
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit 0

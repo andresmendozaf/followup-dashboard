@@ -1,0 +1,285 @@
+{
+    "fecha":  "2026-12-01T00:17:52.756Z",
+    "aprobados":  32,
+    "total":  32,
+    "resultados":  [
+                       {
+                           "caso":  "NavegaciÃ³n definitiva: cuatro Ã¡reas habilitadas, Â«Salud operativaÂ» â†’ /salud, sin Â«PrÃ³ximamenteÂ»",
+                           "aprobado":  true,
+                           "detalle":  [
+                                           [
+                                               "Resumen general",
+                                               "/"
+                                           ],
+                                           [
+                                               "Dispositivos",
+                                               "/#inventario"
+                                           ],
+                                           [
+                                               "Alertas",
+                                               "/alertas"
+                                           ],
+                                           [
+                                               "Salud operativa",
+                                               "/salud"
+                                           ]
+                                       ]
+                       },
+                       {
+                           "caso":  "Resumen: accesos a dispositivos, centro de alertas, salud operativa y completitud",
+                           "aprobado":  true,
+                           "detalle":  [
+                                           "/#inventario",
+                                           "/alertas",
+                                           "/salud",
+                                           "/salud#completitud"
+                                       ]
+                       },
+                       {
+                           "caso":  "Resumen: 0 consultas de salud o completitud (no suma consultas)",
+                           "aprobado":  true,
+                           "detalle":  0
+                       },
+                       {
+                           "caso":  "Resumen: equipos registrados, online y offline iguales a /servers",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "dom":  [
+                                                       "10",
+                                                       "9",
+                                                       "1"
+                                                   ],
+                                           "api":  [
+                                                       "10",
+                                                       "9",
+                                                       "1"
+                                                   ]
+                                       }
+                       },
+                       {
+                           "caso":  "Salud: Â«API operativaÂ» con /health = ok; API accesible y almacenamiento contestÃ³",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "titulo":  "API operativa",
+                                           "accesible":  "SÃ­, respondiÃ³",
+                                           "almacenamiento":  "ContestÃ³ la comprobaciÃ³n",
+                                           "ultima":  "21:16:13",
+                                           "satisfactoria":  "21:16:13"
+                                       }
+                       },
+                       {
+                           "caso":  "Salud: Ã¡rea activa en la navegaciÃ³n",
+                           "aprobado":  true,
+                           "detalle":  "Salud operativa"
+                       },
+                       {
+                           "caso":  "Completitud: una consulta por dispositivo (10) y como mÃ¡ximo 4 simultÃ¡neas",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "consultas":  10,
+                                           "maxSimultaneas":  4
+                                       }
+                       },
+                       {
+                           "caso":  "Completitud 24 h: evaluaciÃ³n, porcentaje, recibidas, esperadas, faltantes y perÃ­odos sin reportes idÃ©nticos a la API",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "from":  "2026-11-30T00:16:13.000Z",
+                                           "to":  "2026-12-01T00:16:13.000Z",
+                                           "filas":  10,
+                                           "diferencias":  [
+
+                                                           ]
+                                       }
+                       },
+                       {
+                           "caso":  "Salud: una comprobaciÃ³n al abrir",
+                           "aprobado":  true,
+                           "detalle":  1
+                       },
+                       {
+                           "caso":  "Completitud sin polling: 0 consultas en 31,5 s",
+                           "aprobado":  true,
+                           "detalle":  0
+                       },
+                       {
+                           "caso":  "Salud cada 30 s: 1 comprobaciÃ³n en 31,5 s de espera",
+                           "aprobado":  true,
+                           "detalle":  [
+                                           28540
+                                       ]
+                       },
+                       {
+                           "caso":  "Â«Comprobar ahoraÂ»: una comprobaciÃ³n inmediata",
+                           "aprobado":  true
+                       },
+                       {
+                           "caso":  "Salud 503 (respuesta simulada en el navegador): Â«La API informa un problemaÂ», accesible, almacenamiento no disponible, conserva la Ãºltima satisfactoria",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "titulo":  "La API informa un problema",
+                                           "accesible":  "SÃ­, respondiÃ³",
+                                           "almacenamiento":  "No disponible, segÃºn la API",
+                                           "ultima":  "21:16:47",
+                                           "satisfactoria":  "21:16:46"
+                                       }
+                       },
+                       {
+                           "caso":  "Salud: recuperaciÃ³n a Â«API operativaÂ» y registro de la sesiÃ³n con el 503",
+                           "aprobado":  true,
+                           "detalle":  [
+                                           "21:16:48Operativa",
+                                           "21:16:47Problema informado (503)",
+                                           "21:16:46Operativa",
+                                           "21:16:43Operativa"
+                                       ]
+                       },
+                       {
+                           "caso":  "Detalle cam-05: porcentaje, perÃ­odos sin reportes (mismos inicios y orden) y limitaciones idÃ©nticos a la API; retenciÃ³n informada",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "api":  {
+                                                       "pct":  91.71,
+                                                       "gaps":  2,
+                                                       "lim":  [
+                                                                   "history-starts-within-range",
+                                                                   "history-since-process-start"
+                                                               ]
+                                                   },
+                                           "dom":  {
+                                                       "pct":  "91,71 %",
+                                                       "gaps":  [
+                                                                    "2026-12-01T00:08:30.000Z",
+                                                                    "2026-11-30T20:38:30.000Z"
+                                                                ],
+                                                       "limitaciones":  [
+                                                                            "history-starts-within-range",
+                                                                            "history-since-process-start"
+                                                                        ],
+                                                       "retencion":  true
+                                                   }
+                                       }
+                       },
+                       {
+                           "caso":  "Detalle: una sola consulta de completitud al elegir el dispositivo",
+                           "aprobado":  true
+                       },
+                       {
+                           "caso":  "Detalle cam-07: perÃ­odo sin reportes abierto segÃºn la API (endedByReport = false)",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "gapCount":  2,
+                                           "abiertos":  1
+                                       }
+                       },
+                       {
+                           "caso":  "PerÃ­odo sin datos: todas Â«IndeterminadaÂ», nulos como Â«â€”Â» y ninguna celda Â«0Â» ni Â«0 %Â»; idÃ©ntico a la API",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "diferencias":  0,
+                                           "celdas":  [
+                                                          "â€”",
+                                                          "0"
+                                                      ]
+                                       }
+                       },
+                       {
+                           "caso":  "Nulos accesibles: Â«â€”Â» con texto para lector de pantalla (Â«sin porcentajeÂ»)",
+                           "aprobado":  true,
+                           "detalle":  "sin porcentaje"
+                       },
+                       {
+                           "caso":  "PerÃ­odo de 40 dÃ­as: mensaje Â«hasta 31 dÃ­asÂ» y 0 consultas",
+                           "aprobado":  true
+                       },
+                       {
+                           "caso":  "Detalle del dispositivo: completitud del perÃ­odo del histÃ³rico igual a la API",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "dom":  "91,74 %",
+                                           "api":  91.74,
+                                           "gaps":  2
+                                       }
+                       },
+                       {
+                           "caso":  "Detalle: al cambiar el perÃ­odo se pide una nueva completitud (1 consulta)",
+                           "aprobado":  true,
+                           "detalle":  [
+                                           "/api/v1/servers/followup-local-01-cam-05/completeness?from=2026-11-30T18:16:53.000Z\u0026to=2026-12-01T00:16:53.000Z"
+                                       ]
+                       },
+                       {
+                           "caso":  "/demostracion: sin accesos a datos reales ni consultas a la API",
+                           "aprobado":  true
+                       },
+                       {
+                           "caso":  "1280Ã—720 claro: sin desbordamiento horizontal en las cuatro Ã¡reas y el detalle",
+                           "aprobado":  true,
+                           "detalle":  [
+
+                                       ]
+                       },
+                       {
+                           "caso":  "1366Ã—768 claro: sin desbordamiento horizontal en las cuatro Ã¡reas y el detalle",
+                           "aprobado":  true,
+                           "detalle":  [
+
+                                       ]
+                       },
+                       {
+                           "caso":  "1920Ã—1080 claro: sin desbordamiento horizontal en las cuatro Ã¡reas y el detalle",
+                           "aprobado":  true,
+                           "detalle":  [
+
+                                       ]
+                       },
+                       {
+                           "caso":  "1280Ã—720 oscuro: sin desbordamiento horizontal en las cuatro Ã¡reas y el detalle",
+                           "aprobado":  true,
+                           "detalle":  [
+
+                                       ]
+                       },
+                       {
+                           "caso":  "1366Ã—768 oscuro: sin desbordamiento horizontal en las cuatro Ã¡reas y el detalle",
+                           "aprobado":  true,
+                           "detalle":  [
+
+                                       ]
+                       },
+                       {
+                           "caso":  "1920Ã—1080 oscuro: sin desbordamiento horizontal en las cuatro Ã¡reas y el detalle",
+                           "aprobado":  true,
+                           "detalle":  [
+
+                                       ]
+                       },
+                       {
+                           "caso":  "Consola del navegador sin errores",
+                           "aprobado":  true,
+                           "detalle":  [
+
+                                       ]
+                       },
+                       {
+                           "caso":  "API detenida de verdad: Â«API inaccesibleÂ», no respondiÃ³, almacenamiento desconocido (no se inventa), conserva la Ãºltima satisfactoria",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "titulo":  "API inaccesible",
+                                           "accesible":  "No respondiÃ³",
+                                           "almacenamiento":  "Desconocido",
+                                           "satisfactoria":  "21:18:20"
+                                       }
+                       },
+                       {
+                           "caso":  "API reiniciada: vuelve a Â«API operativaÂ» con Â«Comprobar ahoraÂ»",
+                           "aprobado":  true,
+                           "detalle":  {
+                                           "titulo":  "API operativa",
+                                           "accesible":  "SÃ­, respondiÃ³",
+                                           "almacenamiento":  "ContestÃ³ la comprobaciÃ³n",
+                                           "satisfactoria":  "21:18:35"
+                                       }
+                       }
+                   ]
+}

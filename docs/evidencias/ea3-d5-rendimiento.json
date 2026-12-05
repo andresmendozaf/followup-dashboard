@@ -1,0 +1,440 @@
+{
+  "fecha": "2026-12-01T00:44:02.431Z",
+  "referencias": "Fijadas antes de medir (ver docs/ea3-d5-cierre.md §6)",
+  "resumen": [
+    {
+      "id": "R1",
+      "n": 3,
+      "min": 178,
+      "mediana": 181,
+      "max": 187,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R2a",
+      "n": 3,
+      "min": 192,
+      "mediana": 202,
+      "max": 241,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R2b",
+      "n": 3,
+      "min": 193,
+      "mediana": 203,
+      "max": 241,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R2c",
+      "n": 4,
+      "min": 64,
+      "mediana": 69,
+      "max": 966,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R3a",
+      "n": 3,
+      "min": 12,
+      "mediana": 13,
+      "max": 14,
+      "referencia": 500,
+      "cumple": true
+    },
+    {
+      "id": "R3b",
+      "n": 2,
+      "min": 8,
+      "mediana": 9,
+      "max": 9,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R4",
+      "n": 3,
+      "min": 166,
+      "mediana": 166,
+      "max": 167,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R5a",
+      "n": 3,
+      "min": 158,
+      "mediana": 159,
+      "max": 161,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R5b",
+      "n": 3,
+      "min": 160,
+      "mediana": 166,
+      "max": 166,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R6a",
+      "n": 3,
+      "min": 188,
+      "mediana": 191,
+      "max": 202,
+      "referencia": 3000,
+      "cumple": true
+    },
+    {
+      "id": "R6b",
+      "n": 3,
+      "min": 117,
+      "mediana": 118,
+      "max": 119,
+      "referencia": 5000,
+      "cumple": true
+    },
+    {
+      "id": "R6c",
+      "n": 3,
+      "min": 165,
+      "mediana": 166,
+      "max": 168,
+      "referencia": 1500,
+      "cumple": true
+    },
+    {
+      "id": "R7",
+      "n": 3,
+      "min": 5,
+      "mediana": 7,
+      "max": 8,
+      "referencia": 200,
+      "cumple": true
+    }
+  ],
+  "validas": [
+    {
+      "id": "R1",
+      "nombre": "Carga inicial de / hasta el inventario con datos",
+      "ms": 187,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R1",
+      "nombre": "Carga inicial de / hasta el inventario con datos",
+      "ms": 178,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R1",
+      "nombre": "Carga inicial de / hasta el inventario con datos",
+      "ms": 181,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R2a",
+      "nombre": "Detalle: estado actual visible",
+      "ms": 241,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R2b",
+      "nombre": "Detalle: tres gráficos de 24 h visibles",
+      "ms": 241,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R3a",
+      "nombre": "API /statistics 24 h",
+      "ms": 14,
+      "referencia": 500,
+      "cumple": true,
+      "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-30T00:33:39.000Z&to=2026-12-01T00:33:39.000Z&bucket=15m"
+    },
+    {
+      "id": "R2a",
+      "nombre": "Detalle: estado actual visible",
+      "ms": 202,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R2b",
+      "nombre": "Detalle: tres gráficos de 24 h visibles",
+      "ms": 203,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R3a",
+      "nombre": "API /statistics 24 h",
+      "ms": 13,
+      "referencia": 500,
+      "cumple": true,
+      "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-30T00:33:40.000Z&to=2026-12-01T00:33:40.000Z&bucket=15m"
+    },
+    {
+      "id": "R2a",
+      "nombre": "Detalle: estado actual visible",
+      "ms": 192,
+      "referencia": 2000,
+      "cumple": true
+    },
+    {
+      "id": "R2b",
+      "nombre": "Detalle: tres gráficos de 24 h visibles",
+      "ms": 193,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R3a",
+      "nombre": "API /statistics 24 h",
+      "ms": 12,
+      "referencia": 500,
+      "cumple": true,
+      "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-30T00:33:40.000Z&to=2026-12-01T00:33:40.000Z&bucket=15m"
+    },
+    {
+      "id": "R3b",
+      "nombre": "API /statistics 7 días",
+      "ms": 8,
+      "referencia": 1000,
+      "cumple": true,
+      "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-24T00:34:11.000Z&to=2026-12-01T00:34:11.000Z&bucket=1h"
+    },
+    {
+      "id": "R3b",
+      "nombre": "API /statistics 30 días",
+      "ms": 9,
+      "referencia": 1000,
+      "cumple": true,
+      "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-01T00:34:32.000Z&to=2026-12-01T00:34:32.000Z&bucket=6h"
+    },
+    {
+      "id": "R2c",
+      "nombre": "Detalle: cambio a 30 días hasta gráficos y completitud visibles",
+      "ms": 966,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R5b",
+      "nombre": "Centro: página 2 (clic → resultados)",
+      "ms": 160,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R5b",
+      "nombre": "Centro: página 3 (clic → resultados)",
+      "ms": 166,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R5b",
+      "nombre": "Centro: página 4 (clic → resultados)",
+      "ms": 166,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R5a",
+      "nombre": "Centro: aplicar filtros combinados (clic → resultados)",
+      "ms": 159,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R5a",
+      "nombre": "Centro: aplicar filtros combinados (clic → resultados)",
+      "ms": 161,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R5a",
+      "nombre": "Centro: aplicar filtros combinados (clic → resultados)",
+      "ms": 158,
+      "referencia": 1000,
+      "cumple": true
+    },
+    {
+      "id": "R6a",
+      "nombre": "Completitud de la flota 24 h (abrir → tabla)",
+      "ms": 202,
+      "referencia": 3000,
+      "cumple": true
+    },
+    {
+      "id": "R7",
+      "nombre": "API /health",
+      "ms": 5,
+      "referencia": 200,
+      "cumple": true
+    },
+    {
+      "id": "R6a",
+      "nombre": "Completitud de la flota 24 h (abrir → tabla)",
+      "ms": 188,
+      "referencia": 3000,
+      "cumple": true
+    },
+    {
+      "id": "R7",
+      "nombre": "API /health",
+      "ms": 7,
+      "referencia": 200,
+      "cumple": true
+    },
+    {
+      "id": "R6a",
+      "nombre": "Completitud de la flota 24 h (abrir → tabla)",
+      "ms": 191,
+      "referencia": 3000,
+      "cumple": true
+    },
+    {
+      "id": "R7",
+      "nombre": "API /health",
+      "ms": 8,
+      "referencia": 200,
+      "cumple": true
+    },
+    {
+      "id": "R6b",
+      "nombre": "Completitud de la flota 30 días (clic → tabla)",
+      "ms": 119,
+      "referencia": 5000,
+      "cumple": true
+    },
+    {
+      "id": "R6b",
+      "nombre": "Completitud de la flota 7 días (clic → tabla)",
+      "ms": 117,
+      "referencia": 5000,
+      "cumple": true
+    },
+    {
+      "id": "R6b",
+      "nombre": "Completitud de la flota 30 días (clic → tabla)",
+      "ms": 118,
+      "referencia": 5000,
+      "cumple": true
+    },
+    {
+      "id": "R6c",
+      "nombre": "Completitud de un dispositivo, 30 días (selección → detalle)",
+      "ms": 168,
+      "referencia": 1500,
+      "cumple": true
+    },
+    {
+      "id": "R6c",
+      "nombre": "Completitud de un dispositivo, 30 días (selección → detalle)",
+      "ms": 165,
+      "referencia": 1500,
+      "cumple": true
+    },
+    {
+      "id": "R6c",
+      "nombre": "Completitud de un dispositivo, 30 días (selección → detalle)",
+      "ms": 166,
+      "referencia": 1500,
+      "cumple": true
+    },
+    {
+      "id": "R2c",
+      "nombre": "Detalle: cambio a 7 días hasta gráficos y completitud visibles",
+      "ms": 69,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R2c",
+      "nombre": "Detalle: cambio a 7 días hasta gráficos y completitud visibles",
+      "ms": 64,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R2c",
+      "nombre": "Detalle: cambio a 7 días hasta gráficos y completitud visibles",
+      "ms": 66,
+      "referencia": 2500,
+      "cumple": true
+    },
+    {
+      "id": "R4",
+      "nombre": "Registros 30 días: página 2 (clic → tabla)",
+      "ms": 166,
+      "referencia": 1000,
+      "cumple": true,
+      "api_ms": 4
+    },
+    {
+      "id": "R4",
+      "nombre": "Registros 30 días: página 3 (clic → tabla)",
+      "ms": 166,
+      "referencia": 1000,
+      "cumple": true,
+      "api_ms": 3
+    },
+    {
+      "id": "R4",
+      "nombre": "Registros 30 días: página 4 (clic → tabla)",
+      "ms": 167,
+      "referencia": 1000,
+      "cumple": true,
+      "api_ms": 3
+    }
+  ],
+  "excluidas": [
+    {
+      "id": "R4",
+      "nombre": "Registros: página 2 (clic → tabla)",
+      "ms": 10004,
+      "referencia": 1000,
+      "cumple": false,
+      "motivo": "24 h tenía 19 muestras: no existía página 2 y la espera agotó su tiempo; repetida con 30 días"
+    },
+    {
+      "id": "R4",
+      "nombre": "Registros: página 3 (clic → tabla)",
+      "ms": 10049,
+      "referencia": 1000,
+      "cumple": false,
+      "motivo": "24 h tenía 19 muestras: no existía página 2 y la espera agotó su tiempo; repetida con 30 días"
+    },
+    {
+      "id": "R4",
+      "nombre": "Registros: página 4 (clic → tabla)",
+      "ms": 10133,
+      "referencia": 1000,
+      "cumple": false,
+      "motivo": "24 h tenía 19 muestras: no existía página 2 y la espera agotó su tiempo; repetida con 30 días"
+    },
+    {
+      "id": "R2c",
+      "nombre": "Detalle: cambio a 7 días hasta gráficos y completitud visibles",
+      "ms": 20930,
+      "referencia": 2500,
+      "cumple": false,
+      "motivo": "Condición de espera que devolvía un elemento DOM (no serializable): agotó el tiempo; repetida con la condición booleana"
+    }
+  ]
+}

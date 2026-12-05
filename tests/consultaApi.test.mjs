@@ -8,7 +8,8 @@ import { validarRespuestaServidores } from "../src/servicios/validarRespuestaSer
 
 const CONFIGURACION = { valida: true, urlApi: "http://127.0.0.1:3001" };
 const RUTA_ALERTAS = "/api/v1/alerts?status=active&limit=500";
-const ALERTAS = { generatedAt: "2026-11-20T20:00:00.000Z", alerts: [] };
+// EA3-A3: nextCursor está siempre presente en el contrato definitivo (null: sin más páginas).
+const ALERTAS = { generatedAt: "2026-11-20T20:00:00.000Z", alerts: [], nextCursor: null };
 
 function respuestaHttp(status, cuerpo) {
   return {
@@ -156,6 +157,38 @@ test("una consulta cancelada por quien llama no es un error", async () => {
   const pendiente = consultar({ senal: controlador.signal, clienteHttp: async (_, init) => clienteSinRespuesta(init) });
   controlador.abort();
   assert.deepEqual(await pendiente, { exito: false, fallo: { tipo: "cancelada" } });
+});
+
+test("EA3: un 400 conserva los motivos de la API, acotados, y tolera cuerpos sin ellos", async () => {
+  const largo = "x".repeat(400);
+  const casos = [
+    [{ message: ["a", "", 7, "b"] }, ["a", "b"]],
+    [{ message: "uno solo" }, ["uno solo"]],
+    [{ message: ["1", "2", "3", "4", "5", "6"] }, ["1", "2", "3", "4", "5"]],
+    [{ message: [largo] }, [`${"x".repeat(300)}…`]],
+    [{}, undefined],
+    [() => { throw new SyntaxError("no JSON"); }, undefined],
+  ];
+  for (const [cuerpo, esperados] of casos) {
+    const resultado = await consultar({ clienteHttp: async () => respuestaHttp(400, cuerpo) });
+    assert.equal(resultado.fallo.tipo, "http");
+    assert.match(resultado.fallo.mensaje, /HTTP 400/, "el mensaje general no cambia");
+    assert.deepEqual(resultado.fallo.detalles, esperados);
+  }
+  const conflicto = await consultar({ clienteHttp: async () => respuestaHttp(500, { message: ["detalle interno"] }) });
+  assert.equal(conflicto.fallo.detalles, undefined, "solo en 400: otros errores no exponen el cuerpo");
+});
+
+test("EA3: 404 de un recurso declarado se informa como no-encontrado; sin declararlo, como antes", async () => {
+  const recurso = await consultar({
+    ruta: "/api/v1/servers/followup-local-01-pc-09/reports",
+    recursoNoEncontrado: "El dispositivo no existe",
+    clienteHttp: async () => respuestaHttp(404, {}),
+  });
+  assert.deepEqual(recurso.fallo, { tipo: "no-encontrado", mensaje: "El dispositivo no existe" });
+  const ruta = await consultar({ clienteHttp: async () => respuestaHttp(404, {}) });
+  assert.equal(ruta.fallo.tipo, "http");
+  assert.match(ruta.fallo.mensaje, /no existe en esa dirección/);
 });
 
 test("una cancelación mientras llega el cuerpo tampoco es un error", async () => {

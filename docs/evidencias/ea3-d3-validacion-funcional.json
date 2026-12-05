@@ -1,0 +1,141 @@
+{
+  "fecha": "2026-11-30T19:52:29.546Z",
+  "aprobados": 26,
+  "total": 26,
+  "resultados": [
+    {
+      "caso": "Panel de alertas anterior conservado (activas y últimas 20 resueltas) con acceso al centro",
+      "aprobado": true,
+      "detalle": {
+        "activas": true,
+        "resueltas": true,
+        "enlace": true
+      }
+    },
+    {
+      "caso": "Navegación: /alertas, con «Alertas» activo en la navegación principal",
+      "aprobado": true
+    },
+    {
+      "caso": "Sin filtros: página 1 idéntica a la API (20 de 24)",
+      "aprobado": true
+    },
+    {
+      "caso": "«Más antiguas»: página 2 pedida con el cursor opaco, idéntica a la API y sin página siguiente",
+      "aprobado": true
+    },
+    {
+      "caso": "«Más antiguas» deshabilitado en la última página",
+      "aprobado": true
+    },
+    {
+      "caso": "Aplicar un filtro desde la página 2 vuelve a la página 1 (sin before) y coincide con la API",
+      "aprobado": true,
+      "detalle": [
+        "/api/v1/alerts?status=resolved&limit=20"
+      ]
+    },
+    {
+      "caso": "Tipo «Sin conexión»: igual a la API",
+      "aprobado": true
+    },
+    {
+      "caso": "Severidad crítica: igual a la API",
+      "aprobado": true
+    },
+    {
+      "caso": "Combinados (resueltas + cam-01 + CPU alta): 3 alertas, una sola consulta con los tres filtros",
+      "aprobado": true,
+      "detalle": [
+        "/api/v1/alerts?status=resolved&daemonId=followup-local-01-cam-01&kind=cpu_high&limit=20"
+      ]
+    },
+    {
+      "caso": "Los filtros aplicados se describen en texto",
+      "aprobado": true,
+      "detalle": "Filtros aplicados: Solo resueltas · Dispositivo followup-local-01-cam-01 · Tipo: CPU alta."
+    },
+    {
+      "caso": "«Limpiar filtros» restablece el formulario y consulta sin filtros",
+      "aprobado": true,
+      "detalle": [
+        "todas",
+        "",
+        "todos",
+        "todas",
+        "20"
+      ]
+    },
+    {
+      "caso": "Detectadas desde el próximo minuto: ninguna (filtro por detectedAt), con mensaje de vacío",
+      "aprobado": true
+    },
+    {
+      "caso": "Activas durante el mismo período (solapamiento): 3 alertas detectadas antes y aún activas, idénticas a la API",
+      "aprobado": true,
+      "detalle": [
+        "/api/v1/alerts?activeFrom=2026-11-30T19:53:00.000Z&activeTo=2026-11-30T19:55:00.000Z&limit=20"
+      ]
+    },
+    {
+      "caso": "Solapamiento en un período pasado: incluye la desconexión resuelta de cam-08; igual a la API",
+      "aprobado": true
+    },
+    {
+      "caso": "Período de solapamiento vacío: mensaje y ninguna consulta",
+      "aprobado": true
+    },
+    {
+      "caso": "Desde el detalle: /alertas?daemonId=…-cam-07 preselecciona el dispositivo y filtra en la API",
+      "aprobado": true
+    },
+    {
+      "caso": "Filtros de URL inválidos se ignoran (solo kind=offline es válido)",
+      "aprobado": true
+    },
+    {
+      "caso": "Cada alerta enlaza con el detalle de su dispositivo",
+      "aprobado": true
+    },
+    {
+      "caso": "Sin polling: 0 consultas de alertas en 10 s sin interacción",
+      "aprobado": true,
+      "detalle": {
+        "enEspera": 0
+      }
+    },
+    {
+      "caso": "Centro 1280×720 claro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Centro 1366×768 claro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Centro 1920×1080 claro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Centro 1280×720 oscuro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Centro 1366×768 oscuro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Centro 1920×1080 oscuro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "/demostracion sin enlaces a datos reales y con su contenido",
+      "aprobado": true,
+      "detalle": {
+        "enlaces": 0,
+        "centro": false,
+        "filas": 36
+      }
+    }
+  ]
+}
