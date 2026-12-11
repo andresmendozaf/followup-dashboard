@@ -1,0 +1,1165 @@
+{
+  "actualizado": "2026-12-01T00:43:10.401Z",
+  "aprobados": 75,
+  "total": 86,
+  "resultados": [
+    {
+      "caso": "API: los 10 dispositivos simulados online",
+      "aprobado": true,
+      "detalle": {
+        "espera_s": 0,
+        "registros": 11
+      },
+      "instante": "2026-12-01T00:24:18.194Z"
+    },
+    {
+      "caso": "Inventario del dashboard idéntico al cuerpo de /servers del mismo generatedAt (ids, orden, estado, CPU, RAM, disco)",
+      "aprobado": true,
+      "detalle": {
+        "generatedAt": "2026-12-01T00:24:22.836Z",
+        "filas": 11,
+        "diferencias": []
+      },
+      "instante": "2026-12-01T00:24:24.206Z"
+    },
+    {
+      "caso": "Clasificación: 2 computadores, 8 cámaras IP y los registros históricos «Sin clasificar», sin eliminar ninguno",
+      "aprobado": true,
+      "detalle": {
+        "tipos": {
+          "Sin clasificar": 1,
+          "Cámara IP": 8,
+          "Computador": 2
+        },
+        "historicos": [
+          "followup-local-01 (Sin clasificar, Offline)"
+        ]
+      },
+      "instante": "2026-12-01T00:24:24.207Z"
+    },
+    {
+      "caso": "Resumen: registrados, online y offline del mismo cuerpo",
+      "aprobado": true,
+      "detalle": {
+        "cifras": [
+          "11",
+          "10",
+          "1"
+        ]
+      },
+      "instante": "2026-12-01T00:24:24.210Z"
+    },
+    {
+      "caso": "Actualización periódica sin recargar: 35 s después, muestra nueva de los 10 dispositivos y DOM idéntico al nuevo cuerpo",
+      "aprobado": true,
+      "detalle": {
+        "generatedAt": [
+          "2026-12-01T00:24:22.836Z",
+          "2026-12-01T00:24:57.965Z"
+        ],
+        "nuevas": 10
+      },
+      "instante": "2026-12-01T00:24:59.447Z"
+    },
+    {
+      "caso": "API abre cpu_high (cam-03) y memory_high (pc-02) por la tendencia del Daemon",
+      "aprobado": true,
+      "detalle": {
+        "cpu": [
+          92.4,
+          85,
+          "2026-12-01T00:27:12.799Z"
+        ],
+        "ram": [
+          92.6,
+          85,
+          "2026-12-01T00:27:12.797Z"
+        ]
+      },
+      "instante": "2026-12-01T00:27:15.051Z"
+    },
+    {
+      "caso": "Alertas activas del dashboard idénticas al cuerpo de /alerts del mismo generatedAt",
+      "aprobado": true,
+      "detalle": {
+        "filas": 3,
+        "diferencias": []
+      },
+      "instante": "2026-12-01T00:27:21.061Z"
+    },
+    {
+      "caso": "«Anomalía» solo en la métrica con alerta activa: CPU de cam-03 y RAM de pc-02",
+      "aprobado": true,
+      "detalle": {
+        "cam03": [
+          true,
+          false,
+          false
+        ],
+        "pc02": [
+          false,
+          true,
+          false
+        ]
+      },
+      "instante": "2026-12-01T00:27:21.064Z"
+    },
+    {
+      "caso": "API: cam-07 offline al superar 3 intervalos sin contacto (offlineAt − lastContactAt = 3 × intervalMs) y no antes",
+      "aprobado": true,
+      "detalle": {
+        "lastContactAt": "2026-12-01T00:28:14.269Z",
+        "offlineAt": "2026-12-01T00:29:44.269Z",
+        "generatedAt": "2026-12-01T00:29:46.012Z",
+        "intervalMs": 30000
+      },
+      "instante": "2026-12-01T00:29:46.012Z"
+    },
+    {
+      "caso": "Dashboard muestra cam-07 offline con su última muestra, igual al cuerpo de /servers",
+      "aprobado": true,
+      "detalle": {
+        "generatedAt": "2026-12-01T00:29:48.912Z",
+        "diferencias": []
+      },
+      "instante": "2026-12-01T00:29:52.027Z"
+    },
+    {
+      "caso": "Alerta «Sin conexión» de cam-07 en el panel, igual al cuerpo de /alerts",
+      "aprobado": true,
+      "detalle": {
+        "filas": 4
+      },
+      "instante": "2026-12-01T00:29:58.044Z"
+    },
+    {
+      "caso": "API: cam-07 vuelve online y se resuelven sus alertas offline, cpu_high y memory_high",
+      "aprobado": true,
+      "detalle": {
+        "espera_s": 112
+      },
+      "instante": "2026-12-01T00:31:49.804Z"
+    },
+    {
+      "caso": "Historial de resueltas del dashboard idéntico al cuerpo de /alerts e incluye las 3 resoluciones con su duración",
+      "aprobado": true,
+      "detalle": {
+        "filas": 20,
+        "resueltas": [
+          [
+            "cam-03",
+            "cpu_high",
+            "2026-12-01T00:27:12.799Z",
+            "2026-12-01T00:31:18.000Z"
+          ],
+          [
+            "pc-02",
+            "memory_high",
+            "2026-12-01T00:27:12.797Z",
+            "2026-12-01T00:31:17.999Z"
+          ],
+          [
+            "cam-07",
+            "offline",
+            "2026-12-01T00:29:44.269Z",
+            "2026-12-01T00:31:48.616Z"
+          ]
+        ]
+      },
+      "instante": "2026-12-01T00:32:22.826Z"
+    },
+    {
+      "caso": "Tras la recuperación: inventario igual a /servers y sin marcas de anomalía",
+      "aprobado": true,
+      "detalle": {
+        "generatedAt": "2026-12-01T00:32:19.408Z"
+      },
+      "instante": "2026-12-01T00:32:22.828Z"
+    },
+    {
+      "caso": "Consola del navegador sin errores (fase 1)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:32:22.899Z"
+    },
+    {
+      "caso": "R8 Polling del resumen (65 s): inventario y activas cada 5 s, resueltas cada 30 s, 0 consultas superpuestas, ninguna de histórico/salud/completitud",
+      "aprobado": true,
+      "detalle": {
+        "servidores": [
+          5015,
+          5033,
+          13
+        ],
+        "activas": [
+          5015,
+          5033
+        ],
+        "resueltas": [
+          30115
+        ],
+        "superpuestas": 0,
+        "total": 28
+      },
+      "instante": "2026-12-01T00:33:39.409Z"
+    },
+    {
+      "caso": "Estadísticas 24 h de cam-03: cada intervalo (muestras, promedio, mínimo y máximo) idéntico a la API; vacíos como «—»",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "filas": 97,
+        "intervalos": 97,
+        "vacios": 95,
+        "conMuestras": 2,
+        "retencion": "retained",
+        "aviso": "Período conservado.",
+        "dif": [],
+        "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-30T00:33:40.000Z&to=2026-12-01T00:33:40.000Z&bucket=15m"
+      },
+      "instante": "2026-12-01T00:33:41.176Z"
+    },
+    {
+      "caso": "Registros 24 h, página 1: muestras idénticas a la API, con página siguiente",
+      "aprobado": false,
+      "detalle": {
+        "ok": true,
+        "filas": 19,
+        "nextCursor": false,
+        "url": "/api/v1/servers/followup-local-01-cam-03/reports?from=2026-11-30T00:33:40.000Z&to=2026-12-01T00:33:40.000Z&limit=50"
+      },
+      "instante": "2026-12-01T00:33:41.181Z",
+      "invalidada": {
+        "motivo": "Supuesto erróneo del script: en 24 h había 19 muestras reales (una sola página); la página 1 sí era idéntica a la API",
+        "reemplazo": "Registros 30 días: páginas 2–4 por cursor y vuelta a la 3 (fase 2b)"
+      }
+    },
+    {
+      "caso": "Registros: la página 4 se pidió con el cursor opaco de la página 3 y es idéntica a la API",
+      "aprobado": false,
+      "detalle": {
+        "ok": true,
+        "filas": 19,
+        "nextCursor": false,
+        "url": "/api/v1/servers/followup-local-01-cam-03/reports?from=2026-11-30T00:33:40.000Z&to=2026-12-01T00:33:40.000Z&limit=50"
+      },
+      "instante": "2026-12-01T00:34:11.377Z",
+      "invalidada": {
+        "motivo": "Supuesto erróneo del script: en 24 h había 19 muestras reales (una sola página); la página 1 sí era idéntica a la API",
+        "reemplazo": "Registros 30 días: páginas 2–4 por cursor y vuelta a la 3 (fase 2b)"
+      }
+    },
+    {
+      "caso": "Completitud 24 h de cam-03 en el detalle: porcentaje, cinco cifras y períodos sin reportes idénticos a la API",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "api": {
+          "pct": 0.66,
+          "evaluacion": "full",
+          "esperadas": 2879,
+          "faltantes": 2860,
+          "gapCount": 1,
+          "limitaciones": [],
+          "retencion": "retained"
+        },
+        "dom": {
+          "pct": "0,66 %",
+          "cifras": [
+            "19",
+            "2.879",
+            "19",
+            "2.860",
+            "0"
+          ],
+          "gaps": 1
+        },
+        "url": "/api/v1/servers/followup-local-01-cam-03/completeness?from=2026-11-30T00:33:40.000Z&to=2026-12-01T00:33:40.000Z",
+        "ms": 5
+      },
+      "instante": "2026-12-01T00:34:11.382Z"
+    },
+    {
+      "caso": "Estadísticas 7 días de cam-03 idénticas a la API; datos parciales reales (2 intervalos con muestras de 169), vacíos como «—» y aviso «Período conservado.»",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "filas": 169,
+        "intervalos": 169,
+        "vacios": 167,
+        "conMuestras": 2,
+        "retencion": "retained",
+        "aviso": "Período conservado.",
+        "dif": [],
+        "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-24T00:34:11.000Z&to=2026-12-01T00:34:11.000Z&bucket=1h"
+      },
+      "instante": "2026-12-01T00:34:32.544Z"
+    },
+    {
+      "caso": "Registros 7 días: página 1 idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "filas": 37,
+        "nextCursor": false,
+        "url": "/api/v1/servers/followup-local-01-cam-03/reports?from=2026-11-24T00:34:11.000Z&to=2026-12-01T00:34:11.000Z&limit=50"
+      },
+      "instante": "2026-12-01T00:34:32.549Z"
+    },
+    {
+      "caso": "Completitud 7 días de cam-03 idéntica a la API (evaluación full, retención retained)",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "api": {
+          "pct": 0.18,
+          "evaluacion": "full",
+          "esperadas": 20159,
+          "faltantes": 20122,
+          "gapCount": 2,
+          "limitaciones": [],
+          "retencion": "retained"
+        },
+        "dom": {
+          "pct": "0,18 %",
+          "cifras": [
+            "37",
+            "20.159",
+            "37",
+            "20.122",
+            "0"
+          ],
+          "gaps": 2
+        },
+        "url": "/api/v1/servers/followup-local-01-cam-03/completeness?from=2026-11-24T00:34:11.000Z&to=2026-12-01T00:34:11.000Z",
+        "ms": 6
+      },
+      "instante": "2026-12-01T00:34:32.554Z"
+    },
+    {
+      "caso": "Estadísticas 30 días de cam-03 idénticas a la API; datos parciales reales (4 intervalos con muestras de 121), vacíos como «—» y aviso «Período conservado en parte.»",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "filas": 121,
+        "intervalos": 121,
+        "vacios": 117,
+        "conMuestras": 4,
+        "retencion": "partially-retained",
+        "aviso": "Período conservado en parte.",
+        "dif": [],
+        "url": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-01T00:34:32.000Z&to=2026-12-01T00:34:32.000Z&bucket=6h"
+      },
+      "instante": "2026-12-01T00:34:33.528Z"
+    },
+    {
+      "caso": "Registros 30 días: página 1 idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "filas": 50,
+        "nextCursor": true,
+        "url": "/api/v1/servers/followup-local-01-cam-03/reports?from=2026-11-01T00:34:32.000Z&to=2026-12-01T00:34:32.000Z&limit=50"
+      },
+      "instante": "2026-12-01T00:34:33.532Z"
+    },
+    {
+      "caso": "Completitud 30 días de cam-03 idéntica a la API (evaluación partial, retención partially-retained)",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "api": {
+          "pct": 1.39,
+          "evaluacion": "partial",
+          "esperadas": 23432,
+          "faltantes": 23106,
+          "gapCount": 10,
+          "limitaciones": [
+            "history-starts-within-range",
+            "interval-changed"
+          ],
+          "retencion": "partially-retained"
+        },
+        "dom": {
+          "pct": "1,39 %",
+          "cifras": [
+            "328",
+            "23.432",
+            "326",
+            "23.106",
+            "2"
+          ],
+          "gaps": 10
+        },
+        "url": "/api/v1/servers/followup-local-01-cam-03/completeness?from=2026-11-01T00:34:32.000Z&to=2026-12-01T00:34:32.000Z",
+        "ms": 8
+      },
+      "instante": "2026-12-01T00:34:33.538Z"
+    },
+    {
+      "caso": "Detalle sin polling histórico: en 20 s solo inventario y activas (cada 5 s); 0 de estadísticas, registros, completitud o resueltas",
+      "aprobado": true,
+      "detalle": {
+        "total": 8
+      },
+      "instante": "2026-12-01T00:34:53.816Z"
+    },
+    {
+      "caso": "R9 Detalle: 5 cambios rápidos de período; se muestra el último (6 h) idéntico a la API y las consultas anteriores se cancelan o se descartan",
+      "aprobado": true,
+      "detalle": {
+        "consultas": 5,
+        "canceladas": 4,
+        "final": "/api/v1/servers/followup-local-01-cam-03/statistics?from=2026-11-30T18:34:53.000Z&to=2026-12-01T00:34:53.000Z&bucket=5m"
+      },
+      "instante": "2026-12-01T00:34:55.523Z"
+    },
+    {
+      "caso": "Centro de alertas sin filtros: página 1 idéntica a la API (historial real)",
+      "aprobado": true,
+      "detalle": {
+        "filas": 20,
+        "url": "/api/v1/alerts?limit=20"
+      },
+      "instante": "2026-12-01T00:34:56.038Z"
+    },
+    {
+      "caso": "Centro: la página 4 se pidió con el cursor opaco y es idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 20,
+        "url": "/api/v1/alerts?limit=20&before=eyJ2IjoxLCJxIjp7ImRhZW1vbklkIjpudWxsLCJmcm9tIjpudWxsLCJraW5kIjpudWxsLCJzZXZlcml0eSI6bnVsbCwic3RhdHVzIjpudWxsLCJ0byI6bnVsbH0sImQiOiIyMDI2LTExLTIzVDE1OjM3OjQ0LjEyMVoiLCJpIjoiMTM0MjQ1M2ItYTY3Ni00Y2I0LTk5ZDItYzUwYzFmZTc2MzNhIn0"
+      },
+      "instante": "2026-12-01T00:34:56.537Z"
+    },
+    {
+      "caso": "Filtros combinados (resueltas + cam-03 + CPU alta): una consulta con los tres filtros e idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 4,
+        "url": "/api/v1/alerts?status=resolved&daemonId=followup-local-01-cam-03&kind=cpu_high&limit=20"
+      },
+      "instante": "2026-12-01T00:34:57.537Z"
+    },
+    {
+      "caso": "Solapamiento real: «Activas durante» una ventana posterior a la detección incluye la desconexión de cam-07 (detectada antes), idéntico a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 2,
+        "url": "/api/v1/alerts?kind=offline&activeFrom=2026-12-01T00:30:00.000Z&activeTo=2026-12-01T00:32:00.000Z&limit=20",
+        "detectada": "2026-12-01T00:29:44.269Z",
+        "resuelta": "2026-12-01T00:31:48.616Z"
+      },
+      "instante": "2026-12-01T00:34:58.387Z"
+    },
+    {
+      "caso": "Detección en la misma ventana: no incluye la desconexión de cam-07 (se detectó antes), idéntico a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 0,
+        "url": "/api/v1/alerts?kind=offline&from=2026-12-01T00:30:00.000Z&to=2026-12-01T00:32:00.000Z&limit=20"
+      },
+      "instante": "2026-12-01T00:34:59.302Z"
+    },
+    {
+      "caso": "R9 Centro: 5 filtros aplicados en ráfaga; se muestra el último (resueltas), idéntico a la API",
+      "aprobado": false,
+      "detalle": {
+        "consultas": 3,
+        "canceladas": 3,
+        "final": "/api/v1/alerts?status=active&limit=20"
+      },
+      "instante": "2026-12-01T00:35:00.821Z",
+      "invalidada": {
+        "motivo": "Script: ráfaga en un bucle síncrono (imposible para una persona) y filtro de URL que excluía status=resolved&limit=20, la consulta propia del centro",
+        "reemplazo": "R9 Centro con 0 ms y 80 ms entre acciones (fase 2b, tercera ejecución)"
+      }
+    },
+    {
+      "caso": "Salud operativa real: «API operativa» con /health = ok y PostgreSQL",
+      "aprobado": true,
+      "detalle": {
+        "estadoSalud": "API operativa"
+      },
+      "instante": "2026-12-01T00:35:02.393Z"
+    },
+    {
+      "caso": "Completitud de la flota 24 h (11 registros reales, incluido el histórico) idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "filas": 11,
+        "dif": []
+      },
+      "instante": "2026-12-01T00:35:02.419Z"
+    },
+    {
+      "caso": "Completitud de la flota 30 días idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "ok": true,
+        "filas": 11,
+        "dif": []
+      },
+      "instante": "2026-12-01T00:35:03.915Z"
+    },
+    {
+      "caso": "R1–R7 rendimiento: todas las mediciones dentro de su referencia",
+      "aprobado": false,
+      "detalle": [
+        {
+          "id": "R1",
+          "max": 187,
+          "ref": 2000,
+          "cumple": true
+        },
+        {
+          "id": "R2a",
+          "max": 241,
+          "ref": 2000,
+          "cumple": true
+        },
+        {
+          "id": "R2b",
+          "max": 241,
+          "ref": 2500,
+          "cumple": true
+        },
+        {
+          "id": "R3a",
+          "max": 14,
+          "ref": 500,
+          "cumple": true
+        },
+        {
+          "id": "R4",
+          "max": 10133,
+          "ref": 1000,
+          "cumple": false
+        },
+        {
+          "id": "R3b",
+          "max": 9,
+          "ref": 1000,
+          "cumple": true
+        },
+        {
+          "id": "R2c",
+          "max": 20930,
+          "ref": 2500,
+          "cumple": false
+        },
+        {
+          "id": "R5b",
+          "max": 166,
+          "ref": 1000,
+          "cumple": true
+        },
+        {
+          "id": "R5a",
+          "max": 161,
+          "ref": 1000,
+          "cumple": true
+        },
+        {
+          "id": "R6a",
+          "max": 202,
+          "ref": 3000,
+          "cumple": true
+        },
+        {
+          "id": "R7",
+          "max": 8,
+          "ref": 200,
+          "cumple": true
+        },
+        {
+          "id": "R6b",
+          "max": 119,
+          "ref": 5000,
+          "cumple": true
+        },
+        {
+          "id": "R6c",
+          "max": 168,
+          "ref": 1500,
+          "cumple": true
+        }
+      ],
+      "instante": "2026-12-01T00:35:04.529Z",
+      "invalidada": {
+        "motivo": "Incluía dos mediciones inválidas (R4 sin página 2 y R2c con condición no booleana)",
+        "reemplazo": "Resumen consolidado de rendimiento (ea3-d5-rendimiento.json): todas cumplen"
+      }
+    },
+    {
+      "caso": "Consola del navegador sin errores (fase 2)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:35:04.530Z"
+    },
+    {
+      "caso": "Gráficos de 7 días con datos reales parciales: intervalos con muestras no contiguos se dibujan como puntos aislados, sin unir el hueco ni dibujar 0",
+      "aprobado": false,
+      "detalle": {
+        "intervalosConMuestras": [
+          90,
+          168
+        ],
+        "circulosPorGrafico": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      "instante": "2026-12-01T00:36:57.603Z",
+      "invalidada": {
+        "motivo": "Script: contaba también los svg de las leyendas",
+        "reemplazo": "Misma comprobación en la ejecución siguiente: 2 puntos por gráfico"
+      }
+    },
+    {
+      "caso": "Registros 30 días: la página 4 se pidió con el cursor opaco de la página 3 y es idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50,
+        "pagina": "Página 4 · 50 registros en esta página",
+        "url": "/api/v1/servers/followup-local-01-cam-03/reports?from=2026-11-01T00:36:57.000Z&to=2026-12-01T00:36:57.000Z&limit=50&before=eyJ2IjoxLCJkIjoiZm9sbG93dXAtbG9jYWwtM"
+      },
+      "instante": "2026-12-01T00:37:14.160Z"
+    },
+    {
+      "caso": "Registros: «← Más recientes» vuelve a la página 3 con el cursor guardado, idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50
+      },
+      "instante": "2026-12-01T00:37:14.326Z"
+    },
+    {
+      "caso": "R9 Centro: 5 filtros aplicados en ráfaga (0 ms entre acciones); se muestra el último (resueltas), idéntico a la API, y ninguna respuesta obsoleta queda aplicada",
+      "aprobado": false,
+      "detalle": {
+        "pausa": 0,
+        "consultas": 3,
+        "canceladas": 1,
+        "completadas": [
+          "limit=20",
+          "status=active&limit=20"
+        ]
+      },
+      "instante": "2026-12-01T00:37:16.474Z",
+      "invalidada": {
+        "motivo": "Script: filtro de URL que excluía status=resolved&limit=20, la consulta propia del centro",
+        "reemplazo": "Misma comprobación en la tercera ejecución de la fase 2b"
+      }
+    },
+    {
+      "caso": "R9 Centro: 5 filtros aplicados en ráfaga (80 ms entre acciones); se muestra el último (resueltas), idéntico a la API, y ninguna respuesta obsoleta queda aplicada",
+      "aprobado": false,
+      "detalle": {
+        "pausa": 80,
+        "consultas": 3,
+        "canceladas": 0,
+        "completadas": [
+          "status=active&limit=20",
+          "limit=20",
+          "status=active&limit=20"
+        ]
+      },
+      "instante": "2026-12-01T00:37:19.494Z",
+      "invalidada": {
+        "motivo": "Script: filtro de URL que excluía status=resolved&limit=20, la consulta propia del centro",
+        "reemplazo": "Misma comprobación en la tercera ejecución de la fase 2b"
+      }
+    },
+    {
+      "caso": "R2c y R4 repetidos con la condición correcta: dentro de su referencia",
+      "aprobado": false,
+      "detalle": [
+        [
+          "R2c",
+          15085
+        ],
+        [
+          "R2c",
+          15234
+        ],
+        [
+          "R2c",
+          15149
+        ],
+        [
+          "R4",
+          165
+        ],
+        [
+          "R4",
+          168
+        ],
+        [
+          "R4",
+          165
+        ]
+      ],
+      "instante": "2026-12-01T00:37:20.173Z",
+      "invalidada": {
+        "motivo": "Script: condición de espera que devolvía un elemento DOM no serializable, agotando el tiempo",
+        "reemplazo": "Tercera ejecución de la fase 2b: R2c 64–69 ms y R4 166–167 ms"
+      }
+    },
+    {
+      "caso": "Consola del navegador sin errores (fase 2b)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:37:20.174Z"
+    },
+    {
+      "caso": "Gráficos de 7 días con datos reales parciales: intervalos con muestras no contiguos se dibujan como puntos aislados, sin unir el hueco ni dibujar 0",
+      "aprobado": true,
+      "detalle": {
+        "intervalosConMuestras": [
+          90,
+          168
+        ],
+        "circulosPorGrafico": [
+          2,
+          2,
+          2
+        ]
+      },
+      "instante": "2026-12-01T00:38:55.739Z"
+    },
+    {
+      "caso": "Registros 30 días: la página 4 se pidió con el cursor opaco de la página 3 y es idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50,
+        "pagina": "Página 4 · 50 registros en esta página",
+        "url": "/api/v1/servers/followup-local-01-cam-03/reports?from=2026-11-01T00:38:55.000Z&to=2026-12-01T00:38:55.000Z&limit=50&before=eyJ2IjoxLCJkIjoiZm9sbG93dXAtbG9jYWwtM"
+      },
+      "instante": "2026-12-01T00:39:12.326Z"
+    },
+    {
+      "caso": "Registros: «← Más recientes» vuelve a la página 3 con el cursor guardado, idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50
+      },
+      "instante": "2026-12-01T00:39:12.490Z"
+    },
+    {
+      "caso": "R9 Centro: 5 filtros aplicados en ráfaga (0 ms entre acciones); se muestra el último (resueltas), idéntico a la API, y ninguna respuesta obsoleta queda aplicada",
+      "aprobado": true,
+      "detalle": {
+        "pausa": 0,
+        "consultas": 5,
+        "canceladas": 1,
+        "completadas": [
+          "status=resolved&limit=20",
+          "limit=20",
+          "status=active&limit=20",
+          "status=resolved&limit=20"
+        ]
+      },
+      "instante": "2026-12-01T00:39:14.623Z"
+    },
+    {
+      "caso": "R9 Centro: 5 filtros aplicados en ráfaga (80 ms entre acciones); se muestra el último (resueltas), idéntico a la API, y ninguna respuesta obsoleta queda aplicada",
+      "aprobado": true,
+      "detalle": {
+        "pausa": 80,
+        "consultas": 5,
+        "canceladas": 0,
+        "completadas": [
+          "status=active&limit=20",
+          "status=resolved&limit=20",
+          "limit=20",
+          "status=active&limit=20",
+          "status=resolved&limit=20"
+        ]
+      },
+      "instante": "2026-12-01T00:39:17.641Z"
+    },
+    {
+      "caso": "R2c y R4 repetidos con la condición correcta: dentro de su referencia",
+      "aprobado": false,
+      "detalle": [
+        [
+          "R2c",
+          15167
+        ],
+        [
+          "R2c",
+          15146
+        ],
+        [
+          "R2c",
+          15151
+        ],
+        [
+          "R4",
+          167
+        ],
+        [
+          "R4",
+          167
+        ],
+        [
+          "R4",
+          166
+        ]
+      ],
+      "instante": "2026-12-01T00:39:18.320Z",
+      "invalidada": {
+        "motivo": "Script: condición de espera que devolvía un elemento DOM no serializable, agotando el tiempo",
+        "reemplazo": "Tercera ejecución de la fase 2b: R2c 64–69 ms y R4 166–167 ms"
+      }
+    },
+    {
+      "caso": "Consola del navegador sin errores (fase 2b)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:39:18.322Z"
+    },
+    {
+      "caso": "Gráficos de 7 días con datos reales parciales: intervalos con muestras no contiguos se dibujan como puntos aislados, sin unir el hueco ni dibujar 0",
+      "aprobado": true,
+      "detalle": {
+        "intervalosConMuestras": [
+          90,
+          168
+        ],
+        "circulosPorGrafico": [
+          2,
+          2,
+          2
+        ]
+      },
+      "instante": "2026-12-01T00:40:11.377Z"
+    },
+    {
+      "caso": "Registros 30 días: la página 4 se pidió con el cursor opaco de la página 3 y es idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50,
+        "pagina": "Página 4 · 50 registros en esta página",
+        "url": "/api/v1/servers/followup-local-01-cam-03/reports?from=2026-11-01T00:40:11.000Z&to=2026-12-01T00:40:11.000Z&limit=50&before=eyJ2IjoxLCJkIjoiZm9sbG93dXAtbG9jYWwtM"
+      },
+      "instante": "2026-12-01T00:40:28.029Z"
+    },
+    {
+      "caso": "Registros: «← Más recientes» vuelve a la página 3 con el cursor guardado, idéntica a la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50
+      },
+      "instante": "2026-12-01T00:40:28.194Z"
+    },
+    {
+      "caso": "R9 Centro: 5 filtros aplicados en ráfaga (0 ms entre acciones); se muestra el último (resueltas), idéntico a la API, y ninguna respuesta obsoleta queda aplicada",
+      "aprobado": true,
+      "detalle": {
+        "pausa": 0,
+        "consultas": 5,
+        "canceladas": 2,
+        "completadas": [
+          "limit=20",
+          "status=active&limit=20",
+          "status=resolved&limit=20"
+        ]
+      },
+      "instante": "2026-12-01T00:40:30.326Z"
+    },
+    {
+      "caso": "R9 Centro: 5 filtros aplicados en ráfaga (80 ms entre acciones); se muestra el último (resueltas), idéntico a la API, y ninguna respuesta obsoleta queda aplicada",
+      "aprobado": true,
+      "detalle": {
+        "pausa": 80,
+        "consultas": 5,
+        "canceladas": 0,
+        "completadas": [
+          "status=active&limit=20",
+          "status=resolved&limit=20",
+          "limit=20",
+          "status=active&limit=20",
+          "status=resolved&limit=20"
+        ]
+      },
+      "instante": "2026-12-01T00:40:33.361Z"
+    },
+    {
+      "caso": "R2c y R4 repetidos con la condición correcta: dentro de su referencia",
+      "aprobado": true,
+      "detalle": [
+        [
+          "R2c",
+          69
+        ],
+        [
+          "R2c",
+          64
+        ],
+        [
+          "R2c",
+          66
+        ],
+        [
+          "R4",
+          166
+        ],
+        [
+          "R4",
+          166
+        ],
+        [
+          "R4",
+          167
+        ]
+      ],
+      "instante": "2026-12-01T00:40:34.040Z"
+    },
+    {
+      "caso": "Consola del navegador sin errores (fase 2b)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:40:34.041Z"
+    },
+    {
+      "caso": "API real detenida (proceso finalizado; /health sin respuesta)",
+      "aprobado": true,
+      "instante": "2026-12-01T00:40:57.033Z"
+    },
+    {
+      "caso": "Con la API caída: «Sin conexión con la API» e «Inventario desactualizado», se conservan los últimos datos y ningún dispositivo pasa a offline",
+      "aprobado": false,
+      "detalle": {
+        "alerta": "Inventario desactualizado\n\nNo se pudo contactar con followup-api en http://127.0.0.1:3001. Verifica que la API esté en ejecución y que el dashboard se abra desd",
+        "filas": 11
+      },
+      "instante": "2026-12-01T00:41:09.048Z",
+      "invalidada": {
+        "motivo": "Expectativa del script: contó 33 medidores, pero el inventario tiene 66 (tabla y tarjetas ocultas a este ancho); indicador, alerta, estados y desactualización sí se cumplieron",
+        "reemplazo": "Corrección de la expectativa de la fase 3 (66 medidores con la API en marcha)"
+      }
+    },
+    {
+      "caso": "Salud operativa con la API detenida de verdad: «API inaccesible», no respondió, almacenamiento desconocido",
+      "aprobado": true,
+      "detalle": [
+        "No respondió",
+        "Desconocido",
+        "21:41:09",
+        "Ninguna en esta sesión"
+      ],
+      "instante": "2026-12-01T00:41:10.431Z"
+    },
+    {
+      "caso": "Recarga sin API: error explicado y estado de los equipos desconocido (no se inventan datos)",
+      "aprobado": true,
+      "instante": "2026-12-01T00:41:11.002Z"
+    },
+    {
+      "caso": "API real reiniciada con su procedimiento habitual",
+      "aprobado": true,
+      "detalle": {
+        "caida_s": 17
+      },
+      "instante": "2026-12-01T00:41:13.571Z"
+    },
+    {
+      "caso": "Recuperación automática sin recargar ni pulsar «Reintentar»: «Conexión restablecida» e inventario idéntico a /servers",
+      "aprobado": true,
+      "detalle": {
+        "recuperado_s": 2,
+        "generatedAt": "2026-12-01T00:41:15.560Z",
+        "diferencias": []
+      },
+      "instante": "2026-12-01T00:41:17.182Z"
+    },
+    {
+      "caso": "Caída menor a 3 intervalos: el barrido de arranque no abrió alertas offline masivas",
+      "aprobado": true,
+      "detalle": {
+        "activasOffline": 0
+      },
+      "instante": "2026-12-01T00:41:17.241Z"
+    },
+    {
+      "caso": "Salud operativa tras la recuperación: «API operativa»",
+      "aprobado": true,
+      "instante": "2026-12-01T00:41:17.581Z"
+    },
+    {
+      "caso": "Consola sin errores no esperados (fase 3: solo los fallos de red de la caída)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:41:17.585Z"
+    },
+    {
+      "caso": "API real detenida (proceso finalizado; /health sin respuesta)",
+      "aprobado": true,
+      "instante": "2026-12-01T00:41:57.885Z"
+    },
+    {
+      "caso": "Con la API caída: «Sin conexión con la API» e «Inventario desactualizado», se conservan los últimos datos y ningún dispositivo pasa a offline",
+      "aprobado": false,
+      "detalle": {
+        "partes": {
+          "indicador": true,
+          "alerta": true,
+          "mismosEstados": true,
+          "metricas": false,
+          "desactualizadas": true
+        },
+        "estadosAntes": [
+          "followup-local-01|Offline",
+          "followup-local-01-cam-01|Online",
+          "followup-local-01-cam-02|Online",
+          "followup-local-01-cam-03|Online",
+          "followup-local-01-cam-04|Online",
+          "followup-local-01-cam-05|Online",
+          "followup-local-01-cam-06|Online",
+          "followup-local-01-cam-07|Online",
+          "followup-local-01-cam-08|Online",
+          "followup-local-01-pc-01|Online",
+          "followup-local-01-pc-02|Online"
+        ],
+        "estados": [
+          "followup-local-01|Offline",
+          "followup-local-01-cam-01|Online",
+          "followup-local-01-cam-02|Online",
+          "followup-local-01-cam-03|Online",
+          "followup-local-01-cam-04|Online",
+          "followup-local-01-cam-05|Online",
+          "followup-local-01-cam-06|Online",
+          "followup-local-01-cam-07|Online",
+          "followup-local-01-cam-08|Online",
+          "followup-local-01-pc-01|Online",
+          "followup-local-01-pc-02|Online"
+        ],
+        "metricas": [
+          66,
+          33
+        ]
+      },
+      "instante": "2026-12-01T00:42:09.899Z",
+      "invalidada": {
+        "motivo": "Expectativa del script: contó 33 medidores, pero el inventario tiene 66 (tabla y tarjetas ocultas a este ancho); indicador, alerta, estados y desactualización sí se cumplieron",
+        "reemplazo": "Corrección de la expectativa de la fase 3 (66 medidores con la API en marcha)"
+      }
+    },
+    {
+      "caso": "Salud operativa con la API detenida de verdad: «API inaccesible», no respondió, almacenamiento desconocido",
+      "aprobado": true,
+      "detalle": [
+        "No respondió",
+        "Desconocido",
+        "21:42:10",
+        "Ninguna en esta sesión"
+      ],
+      "instante": "2026-12-01T00:42:11.265Z"
+    },
+    {
+      "caso": "Recarga sin API: error explicado y estado de los equipos desconocido (no se inventan datos)",
+      "aprobado": true,
+      "instante": "2026-12-01T00:42:11.833Z"
+    },
+    {
+      "caso": "API real reiniciada con su procedimiento habitual",
+      "aprobado": true,
+      "detalle": {
+        "caida_s": 17
+      },
+      "instante": "2026-12-01T00:42:14.388Z"
+    },
+    {
+      "caso": "Recuperación automática sin recargar ni pulsar «Reintentar»: «Conexión restablecida» e inventario idéntico a /servers",
+      "aprobado": true,
+      "detalle": {
+        "recuperado_s": 2,
+        "generatedAt": "2026-12-01T00:42:16.357Z",
+        "diferencias": []
+      },
+      "instante": "2026-12-01T00:42:18.000Z"
+    },
+    {
+      "caso": "Caída menor a 3 intervalos: el barrido de arranque no abrió alertas offline masivas",
+      "aprobado": true,
+      "detalle": {
+        "activasOffline": 0
+      },
+      "instante": "2026-12-01T00:42:18.057Z"
+    },
+    {
+      "caso": "Salud operativa tras la recuperación: «API operativa»",
+      "aprobado": true,
+      "instante": "2026-12-01T00:42:18.399Z"
+    },
+    {
+      "caso": "Consola sin errores no esperados (fase 3: solo los fallos de red de la caída)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:42:18.403Z"
+    },
+    {
+      "caso": "Corrección de la expectativa de la fase 3: con la API en marcha también hay 66 medidores (33 en la tabla y 33 en las tarjetas ocultas a este ancho); durante la caída se conservaron los 66, sin pérdida de datos",
+      "aprobado": true,
+      "detalle": {
+        "total": 66,
+        "tabla": 33,
+        "tarjetas": 33,
+        "tarjetasVisibles": "none"
+      },
+      "instante": "2026-12-01T00:42:39.198Z"
+    },
+    {
+      "caso": "1280×720 claro: las cuatro áreas y el detalle cargan con datos reales, sin desbordamiento de página ni de tablas, con el área activa y el tema correctos",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:42:48.086Z"
+    },
+    {
+      "caso": "1366×768 claro: las cuatro áreas y el detalle cargan con datos reales, sin desbordamiento de página ni de tablas, con el área activa y el tema correctos",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:42:52.369Z"
+    },
+    {
+      "caso": "1920×1080 claro: las cuatro áreas y el detalle cargan con datos reales, sin desbordamiento de página ni de tablas, con el área activa y el tema correctos",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:42:56.898Z"
+    },
+    {
+      "caso": "1280×720 oscuro: las cuatro áreas y el detalle cargan con datos reales, sin desbordamiento de página ni de tablas, con el área activa y el tema correctos",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:43:01.401Z"
+    },
+    {
+      "caso": "1366×768 oscuro: las cuatro áreas y el detalle cargan con datos reales, sin desbordamiento de página ni de tablas, con el área activa y el tema correctos",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:43:05.770Z"
+    },
+    {
+      "caso": "1920×1080 oscuro: las cuatro áreas y el detalle cargan con datos reales, sin desbordamiento de página ni de tablas, con el área activa y el tema correctos",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:43:10.400Z"
+    },
+    {
+      "caso": "Consola del navegador sin errores (fase 4)",
+      "aprobado": true,
+      "detalle": [],
+      "instante": "2026-12-01T00:43:10.401Z"
+    }
+  ],
+  "nota": "Registro completo y sin editar de las comprobaciones de EA3-D5 (fases 1, 2, 2b, 3, 3b y 4). Las comprobaciones fallidas se conservan con su causa (siempre del script) y la comprobación que las reemplaza.",
+  "invalidadas": 11,
+  "aprobadasValidas": 75
+}

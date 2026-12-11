@@ -49,7 +49,8 @@ function conectividad(cambios = {}) {
 }
 
 function respuesta(alerts) {
-  return { generatedAt: GENERADA, alerts };
+  // EA3-A3: nextCursor está siempre presente en el contrato definitivo (null: sin más páginas).
+  return { generatedAt: GENERADA, alerts, nextCursor: null };
 }
 
 function sinCampo(objeto, campo) {

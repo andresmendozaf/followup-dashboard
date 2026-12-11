@@ -1,0 +1,203 @@
+{
+  "fecha": "2026-11-30T19:53:04.102Z",
+  "aprobados": 30,
+  "total": 30,
+  "resultados": [
+    {
+      "caso": "El inventario enlaza cada dispositivo con su detalle",
+      "aprobado": true
+    },
+    {
+      "caso": "Clic en el inventario abre /dispositivos/{id}",
+      "aprobado": true
+    },
+    {
+      "caso": "Identificación: título y tipo",
+      "aprobado": true,
+      "detalle": {
+        "h1": "followup-local-01-cam-05",
+        "h1s": [
+          "followup-local-01-cam-05"
+        ],
+        "tipo": "Cámara IP",
+        "estado": "Online",
+        "metricas": [
+          21.8,
+          42.3,
+          50
+        ]
+      }
+    },
+    {
+      "caso": "Estado actual coincide con /servers (o con la ronda siguiente)",
+      "aprobado": true,
+      "detalle": {
+        "dom": "Online",
+        "api": "online",
+        "metricasIguales": true
+      }
+    },
+    {
+      "caso": "Estadísticas: 97 intervalos de la API = filas de la tabla, valores idénticos",
+      "aprobado": true,
+      "detalle": {
+        "periodo": {
+          "from": "2026-11-29T19:52:31.000Z",
+          "to": "2026-11-30T19:52:31.000Z",
+          "bucket": "15m"
+        },
+        "filas": 97,
+        "diferencias": 0
+      }
+    },
+    {
+      "caso": "Intervalos sin muestras (hueco de cam-05) se muestran como «—», no como 0",
+      "aprobado": true,
+      "detalle": {
+        "vacios": 72
+      }
+    },
+    {
+      "caso": "Gráfico de CPU: la línea se corta en los intervalos vacíos (sin unir el hueco)",
+      "aprobado": true,
+      "detalle": {
+        "esperado": {
+          "tramos": 2,
+          "aislados": 0
+        },
+        "dom": {
+          "lineas": 2,
+          "puntos": 0
+        }
+      }
+    },
+    {
+      "caso": "Tres gráficos (CPU, RAM, disco) con unidades, escala y leyenda",
+      "aprobado": true
+    },
+    {
+      "caso": "Cruz de lectura con teclado en un intervalo sin muestras: lo dice, no muestra 0",
+      "aprobado": true,
+      "detalle": "29-11-2026, 16:52:31 – 17:00 (parcial)\n\nSin muestras en este intervalo"
+    },
+    {
+      "caso": "Cruz de lectura con teclado (Fin): promedio, mínimo y máximo idénticos a la API",
+      "aprobado": true,
+      "detalle": "30-11-2026, 16:45:00 – 16:52 (parcial)\n\n26,0 %\npromedio\n\nmín. 21,3 % · máx. 29,9 %\n\n30 muestras"
+    },
+    {
+      "caso": "Registros: página 1 idéntica a la API (50, del más reciente al más antiguo)",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50
+      }
+    },
+    {
+      "caso": "Registros: «Más antiguos» pide la página 2 con el cursor y coincide con la API",
+      "aprobado": true,
+      "detalle": {
+        "filas": 50
+      }
+    },
+    {
+      "caso": "Registros: «Más recientes» vuelve a la página 1",
+      "aprobado": true
+    },
+    {
+      "caso": "El cursor viaja tal cual lo entregó la API (opaco)",
+      "aprobado": true,
+      "detalle": {
+        "usados": 1
+      }
+    },
+    {
+      "caso": "Sin polling histórico: 0 consultas de histórico en 12 s; el estado actual sí se actualiza",
+      "aprobado": true,
+      "detalle": {
+        "historicas": 0,
+        "servidores": 2,
+        "total": 4
+      }
+    },
+    {
+      "caso": "El detalle no consulta las alertas resueltas (solo inventario y activas)",
+      "aprobado": true
+    },
+    {
+      "caso": "Período «Última hora»: from/to explícitos de 1 h, intervalo 1m y tabla igual a la API",
+      "aprobado": true,
+      "detalle": {
+        "periodo1h": {
+          "from": "2026-11-30T18:52:45.000Z",
+          "to": "2026-11-30T19:52:45.000Z",
+          "bucket": "1m"
+        },
+        "filas1h": 61,
+        "api": 61
+      }
+    },
+    {
+      "caso": "Solo se ofrecen intervalos que la API acepta (≤ 1000)",
+      "aprobado": true,
+      "detalle": []
+    },
+    {
+      "caso": "Últimos 7 días: 1m y 5m deshabilitados (más de 1000 intervalos)",
+      "aprobado": true,
+      "detalle": [
+        "1m",
+        "5m"
+      ]
+    },
+    {
+      "caso": "7 días con 6 h de datos en memoria: la retención se informa (conservado en parte), sin inferir pérdidas",
+      "aprobado": true,
+      "detalle": "Período conservado en parte"
+    },
+    {
+      "caso": "Período personalizado invertido: se rechaza sin consultar",
+      "aprobado": true
+    },
+    {
+      "caso": "Dispositivo inexistente: 404 → «No existe en la API», sin registros",
+      "aprobado": true,
+      "detalle": {
+        "historico": true,
+        "inventario": true,
+        "registros": false
+      }
+    },
+    {
+      "caso": "Identificador inválido en la URL: mensaje, sin consultar el histórico",
+      "aprobado": true
+    },
+    {
+      "caso": "Detalle 1280×720 claro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Detalle 1366×768 claro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Detalle 1920×1080 claro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Detalle 1280×720 oscuro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Detalle 1366×768 oscuro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Detalle 1920×1080 oscuro: sin desbordamiento horizontal",
+      "aprobado": true
+    },
+    {
+      "caso": "Inventario 1366×768 con enlaces y navegación principal",
+      "aprobado": true
+    }
+  ]
+}
