@@ -155,7 +155,7 @@ Tras corregirlos se repitieron ambas validaciones: **D3 26/26 y D2 30/30**.
 
 | Respaldo | Ubicación | Archivos | SHA-256 del manifiesto | Verificación |
 |---|---|---|---|---|
-| D1 + D2 | `C:\Users\amendctr\Respaldos\followup-dashboard\ea3-d1-d2-20261130-164552` | 131 | `61f23389ad13add428d6583ee032ead185e9469a3fa9b179587e1fb8b87e1a32` | 0 errores; ningún `.env` real copiado |
+| D1 + D2 | `%USERPROFILE%\Respaldos\followup-dashboard\ea3-d1-d2-20261130-164552` | 131 | `61f23389ad13add428d6583ee032ead185e9469a3fa9b179587e1fb8b87e1a32` | 0 errores; ningún `.env` real copiado |
 | D1 + D2 + D3 | En el informe consolidado | — | — | Se genera después de este documento, que queda incluido en él |
 
 Cada respaldo contiene los archivos versionados y no ignorados (sin `.env` reales), el estado Git, el parche de cambios locales sobre `HEAD` y su `SHA256SUMS.txt`, verificado contra el manifiesto y contra el repositorio.

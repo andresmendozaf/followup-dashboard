@@ -13,9 +13,9 @@ La guía anterior de D1–D5, con más detalle de los escenarios por variables d
 | Componente | Qué debe estar listo | Dónde está explicado |
 |---|---|---|
 | PostgreSQL 19 | Servicio `postgresql-x64-19`, base `followup` con el esquema versión 2 | [README de la API](../../followup-api/README.md) |
-| API | `npm install`, `npm run build` y `.env` completo, **sin** `DASHBOARD_API_KEY` | Idem |
-| Daemon | `npm install`, `npm run build` y `.env` con la misma `DAEMON_API_KEY` que la API | [README del Daemon](../../followup-daemon/README.md) |
-| Dashboard | `npm install`, `.env.local` (desde `.env.example`) y `npm run build` | [README del dashboard](../README.md#instalación) |
+| API | `npm ci`, `npm run build` y `.env` completo, **sin** `DASHBOARD_API_KEY` | Idem |
+| Daemon | `npm ci`, `npm run build` y `.env` con la misma `DAEMON_API_KEY` que la API | [README del Daemon](../../followup-daemon/README.md) |
+| Dashboard | `npm ci`, `.env.local` (desde `.env.example`) y `npm run build` | [README del dashboard](../README.md#instalación) |
 
 Si cambió el código de un componente, vuelve a compilarlo (`npm run build`) antes de la demostración.
 
@@ -27,29 +27,29 @@ Usa una terminal por componente y déjalas abiertas.
 
 ```powershell
 Get-Service postgresql-x64-19            # debe decir Running
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-api
+cd C:\FollowUP\followup-api
 npm run db:check
 ```
 
 **2. API (terminal 1).** Lee su `.env`. Espera la línea `API escuchando en http://127.0.0.1:3001`:
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-api
+cd C:\FollowUP\followup-api
 npm run start:prod
 ```
 
 **3. Dashboard (terminal 2).** Build de producción. Abre **`http://localhost:3000`**, no `127.0.0.1:3000`, porque la API solo autoriza ese origen:
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-dashboard
+cd C:\FollowUP\followup-dashboard
 npm start
 ```
 
 **4. Daemon (terminal 3)** con el escenario de la demostración, [escenario-demostracion.json](escenario-demostracion.json). El escenario va como variable **del proceso**: no se modifica ningún archivo del Daemon.
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-daemon
-$env:SCENARIO_FILE = "C:\Users\AmendCTR\Proyectos\IPSS\followup-dashboard\docs\escenario-demostracion.json"
+cd C:\FollowUP\followup-daemon
+$env:SCENARIO_FILE = "..\followup-dashboard\docs\escenario-demostracion.json"
 npm start
 ```
 

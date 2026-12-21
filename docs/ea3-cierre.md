@@ -46,7 +46,7 @@ Detalle: [D1 contratos](ea3-d1-contratos-api.md), [D1](ea3-d1-cierre.md), [D2](e
 
 ## 5. Respaldos de EA3
 
-Ubicados en `C:\Users\amendctr\Respaldos\followup-dashboard\`. Todos se verificaron con su manifiesto SHA-256: 0 errores y ningún `.env` real. Cada manifiesto suma 2 entradas de metadatos: `estado-git.txt` y el parche.
+Ubicados en `%USERPROFILE%\Respaldos\followup-dashboard\`. Todos se verificaron con su manifiesto SHA-256: 0 errores y ningún `.env` real. Cada manifiesto suma 2 entradas de metadatos: `estado-git.txt` y el parche.
 
 | Respaldo | Archivos | Entradas | SHA-256 del manifiesto |
 |---|---|---|---|

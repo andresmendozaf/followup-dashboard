@@ -12,7 +12,7 @@ Esta guía usa Windows PowerShell y las rutas del equipo de desarrollo; ajústal
 |---|---|---|
 | PostgreSQL y API | Roles, bases, migraciones aplicadas (esquema versión 2) y `.env` completo | [README de la API](../../followup-api/README.md) |
 | Daemon | `.env` con la **misma** `DAEMON_API_KEY` que la API | [README del Daemon](../../followup-daemon/README.md) |
-| Dashboard | `npm install` y `.env.local` | [README del dashboard](../README.md#instalación) |
+| Dashboard | `npm ci` y `.env.local` | [README del dashboard](../README.md#instalación) |
 
 La API se ejecuta desde `dist/`. Si `dist/` no existe, o si cambió el código de la API, ejecuta `npm run build` en `followup-api` antes de iniciarla.
 
@@ -35,14 +35,14 @@ Get-Service postgresql-x64-19
 Debe indicar `Running`. Comprobación opcional, de solo lectura (versión 19.0, esquema versión 2, permisos y conteo de filas):
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-api
+cd C:\FollowUP\followup-api
 npm run db:check
 ```
 
 ### Paso 2: API (terminal 1)
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-api
+cd C:\FollowUP\followup-api
 npm run start:prod
 ```
 
@@ -64,7 +64,7 @@ Deben responder `{ generatedAt, offlineAfterMissedIntervals, servers }` y `{ gen
 ### Paso 4: Daemon (terminal 2)
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-daemon
+cd C:\FollowUP\followup-daemon
 npm run dev
 ```
 
@@ -73,7 +73,7 @@ El Daemon simula **10 dispositivos** (`-pc-01`, `-pc-02` y `-cam-01` a `-cam-08`
 ### Paso 5: Dashboard (terminal 3)
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-dashboard
+cd C:\FollowUP\followup-dashboard
 npm run build
 npm start
 ```
@@ -105,7 +105,7 @@ El Daemon activa escenarios mediante variables de entorno que se leen al iniciar
 Se pueden fijar **solo para el proceso**, sin modificar el `.env`, porque las variables del proceso tienen prioridad sobre el archivo. En PowerShell, con el Daemon detenido:
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-daemon
+cd C:\FollowUP\followup-daemon
 $env:SCENARIO_HIGH_CPU_DEVICES = "followup-local-01-cam-03"
 $env:SCENARIO_HIGH_RAM_DEVICES = "followup-local-01-pc-02"
 npm run dev

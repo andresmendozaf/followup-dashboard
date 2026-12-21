@@ -41,3 +41,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Instrucciones para agentes de IA generadas por `next dev`: no forman parte de la distribución.
+/AGENTS.md

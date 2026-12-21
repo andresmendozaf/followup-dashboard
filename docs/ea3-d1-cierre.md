@@ -184,8 +184,8 @@ Solo se enviaron `GET`. Al terminar se detuvo; los puertos quedaron libres y el 
 
 | Respaldo | Ubicación | Contenido | Verificación |
 |---|---|---|---|
-| **Inicial** (antes de modificar) | `C:\Users\amendctr\Respaldos\followup-dashboard\ea3-d1-inicial-20261130-160823\` | 92 archivos (versionados y no versionados no ignorados), `estado-git.txt` y `cambios-locales-sobre-HEAD.patch` | `SHA256SUMS.txt` con 94 entradas (hash del manifiesto `4327d8fe96ef498407da099e4dd15c8783368f60a3d506800c6260c8bdcd02ee`). 0 errores contra el manifiesto y contra el repositorio; 0 archivos `.env` reales |
-| **Final** (después de este documento) | `C:\Users\amendctr\Respaldos\followup-dashboard\ea3-d1-final-<fecha>\` | Mismo procedimiento y exclusiones | Su ubicación exacta y el hash de su manifiesto se informan en el mensaje de entrega, porque un archivo no puede contener el hash del manifiesto que lo incluye |
+| **Inicial** (antes de modificar) | `%USERPROFILE%\Respaldos\followup-dashboard\ea3-d1-inicial-20261130-160823\` | 92 archivos (versionados y no versionados no ignorados), `estado-git.txt` y `cambios-locales-sobre-HEAD.patch` | `SHA256SUMS.txt` con 94 entradas (hash del manifiesto `4327d8fe96ef498407da099e4dd15c8783368f60a3d506800c6260c8bdcd02ee`). 0 errores contra el manifiesto y contra el repositorio; 0 archivos `.env` reales |
+| **Final** (después de este documento) | `%USERPROFILE%\Respaldos\followup-dashboard\ea3-d1-final-<fecha>\` | Mismo procedimiento y exclusiones | Su ubicación exacta y el hash de su manifiesto se informan en el mensaje de entrega, porque un archivo no puede contener el hash del manifiesto que lo incluye |
 
 Ambos excluyen `.env*` (salvo `.env.example`), `node_modules`, `.next` y `.git`.
 

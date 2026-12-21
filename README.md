@@ -54,8 +54,8 @@ Para ver datos reales se necesitan PostgreSQL, `followup-api` y `followup-daemon
 ## Instalación
 
 ```powershell
-cd C:\Users\AmendCTR\Proyectos\IPSS\followup-dashboard
-npm install
+cd C:\FollowUP\followup-dashboard
+npm ci
 Copy-Item .env.example .env.local
 ```
 

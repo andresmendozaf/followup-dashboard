@@ -280,7 +280,7 @@ Se genera **después** de este documento, que queda incluido en él. Por eso est
 
 **Exclusiones:** `.env*` salvo `.env.example`, `node_modules/`, `.next/`, `next-env.d.ts` y `tsconfig.tsbuildinfo`.
 
-**Dónde están los datos:** la ubicación, la cantidad de archivos y entradas y el hash del manifiesto están en el informe consolidado y en `C:\Users\amendctr\Respaldos\followup-dashboard\HASHES-MANIFIESTOS.txt`, fuera del repositorio.
+**Dónde están los datos:** la ubicación, la cantidad de archivos y entradas y el hash del manifiesto están en el informe consolidado y en `%USERPROFILE%\Respaldos\followup-dashboard\HASHES-MANIFIESTOS.txt`, fuera del repositorio.
 
 **Recuperación:**
 1. Verificar: en la carpeta del respaldo, recalcular el SHA-256 de `SHA256SUMS.txt` y compararlo con el hash informado. Luego verificar cada entrada (`Get-FileHash` contra la lista).
